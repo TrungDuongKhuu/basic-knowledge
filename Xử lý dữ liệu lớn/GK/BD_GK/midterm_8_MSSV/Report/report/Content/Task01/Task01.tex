@@ -1,0 +1,80 @@
+\section{Thuật toán A-Priori cho khách hàng thường xuyên}
+Trong phần này, chúng em triển khai thuật toán A-Priori để tìm kiếm các cặp khách hàng mua sắp trong cùng một ngày và các cặp khách hàng thường xuyên mua sắp cùng nhau. Quá trình thực hiện chia thành hai bước chính, bao gồm nhóm khách hàng theo ngày và đếm tần suất các cặp khách hàng.
+
+\subsection{Lưu trữ dữ liệu trong HDFS}
+
+Để đưa dữ liệu vào hệ thống HDFS, nhóm thực hiện:
+
+1. Khởi động hệ thống HDFS và YARN bằng các lệnh:
+
+   \texttt{sbin/start-dfs.sh} và \texttt{sbin/start-yarn.sh}.
+
+2. Tải tệp dữ liệu \texttt{baskets.csv} từ máy tính cục bộ lên thư mục tạo sẵn trên HDFS bằng lệnh:
+
+   \texttt{bin/hdfs dfs -put \\
+   /home/sv/Downloads/baskets.csv \\
+   /user/Midterm/input}.
+
+Kết quả kiểm tra sau khi dữ liệu được tải lên HDFS:
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Content/Task01/images/HDFS_upload_result.jpg}
+    \caption{Dữ liệu baskets.csv đã được tải lên hệ thống HDFS}
+    \label{fig:enter-label}
+\end{figure}
+
+Kết quả cho thấy dữ liệu đã được tải lên thành công và sẵn sàng cho các bước xử lý tiếp theo trong thuật toán.
+
+\subsection{Triển khai thuật toán A-Priori với Hadoop MapReduce}
+
+Thuật toán A-Priori được triển khai qua hai bước chính:
+
+\textbf{Pass 1: Nhóm khách hàng theo ngày mua hàng}
+
+Bước đầu tiên của thuật toán là nhóm các khách hàng theo ngày mua sắm của họ. Cụ thể, quá trình được xử lý như sau:
+
+\begin{itemize}
+    \item Dữ liệu đầu vào là danh sách các giao dịch mua sắm, trong đó mỗi giao dịch bao gồm ID khách hàng và ngày mua sắm.
+    \item Trong bước này, các khách hàng sẽ được nhóm theo ngày mua hàng. Mỗi khách hàng trong một ngày giao dịch sẽ được gắn vào một nhóm khách hàng chung.
+    \item Kết quả đầu ra của Pass 1 là các nhóm khách hàng đã mua sắm trong cùng một ngày. Các nhóm này sẽ được sử dụng làm đầu vào cho bước tiếp theo.
+\end{itemize}
+
+\textbf{Pass 2: Đếm tần suất các cặp khách hàng}
+
+Trong Pass 2, chương trình sẽ thực hiện tính toán tần suất xuất hiện của các cặp khách hàng. Các cặp khách hàng là những người đã mua sắm cùng nhau trong cùng một ngày. Các bước thực hiện như sau:
+
+\begin{itemize}
+    \item Dữ liệu đầu vào của Pass 2 là kết quả từ Pass 1, trong đó mỗi dòng chứa một ngày và danh sách các khách hàng đã mua sắm vào ngày đó.
+    \item Chương trình sẽ sinh ra tất cả các cặp khách hàng có thể có từ danh sách các khách hàng trong mỗi ngày.
+    \item Mỗi cặp khách hàng sẽ được gán giá trị \texttt{1} để đếm tần suất xuất hiện.
+    \item Tiếp theo, tần suất của mỗi cặp khách hàng sẽ được tính tổng lại. Các cặp khách hàng có tần suất xuất hiện vượt qua ngưỡng hỗ trợ (\texttt{min\_support}) sẽ được giữ lại.
+\end{itemize}
+
+\subsection{Thực nghiệm và kết quả}
+
+Sau khi triển khai thuật toán, kết quả từ Pass 1 và Pass 2 sẽ được lưu trữ trên HDFS.
+
+Kết quả từ Pass 1 (Nhóm các khách hàng mua hàng theo ngày):
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Content/Task01/images/Pass01_result.jpg}
+    \caption{Kết quả nhóm các khách hàng mua sắm cùng ngày}
+    \label{fig:enter-label}
+\end{figure}
+
+Ở đây, mỗi dòng đại diện cho một ngày mua sắm với các khách hàng đã được nhóm lại.
+
+Kết quả từ Pass 2 (Các cặp khách hàng có tần suất cao hơn ngưỡng hỗ trợ):
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Content/Task01/images/Pass02_result.jpg}
+    \caption{Kết quả các cặp khách hàng mua sắm cùng nhau thường xuyên theo một ngưỡng xác định (2)}
+    \label{fig:enter-label}
+\end{figure}
+
+Những cặp khách hàng xuất hiện cùng nhau 2 lần đã được giữ lại.
+
+Kết quả thực nghiệm này cho thấy các cặp khách hàng có tần suất mua sắm cùng nhau cao. Các cặp khách hàng có thể được sử dụng để tạo ra các chiến lược khuyến mãi, giảm giá hoặc tối ưu hóa các sản phẩm trong cửa hàng. Như vậy, qua việc sử dụng thuật toán A-Priori kết hợp với Hadoop MapReduce, chúng ta có thể xử lý và phân tích dữ liệu giao dịch mua sắm lớn, từ đó phát hiện các cặp khách hàng thường xuyên mua sắm cùng nhau và tối ưu hóa các chiến lược kinh doanh dựa trên dữ liệu phân tích này.

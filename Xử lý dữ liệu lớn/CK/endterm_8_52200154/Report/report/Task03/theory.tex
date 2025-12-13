@@ -1,0 +1,9 @@
+Thuật toán CUR phân rã ma trận \( A \in \mathbb{R}^{m \times n} \) thành \( A \approx CUR \), trong đó \( C \) là ma trận các cột được chọn, \( R \) là ma trận các hàng được chọn, và \( U \) là ma trận liên kết \cite{leskovec2020mining}. Các cột và hàng được chọn ngẫu nhiên dựa trên xác suất tỷ lệ với bình phương chuẩn Euclidean:
+\[
+p_i = \frac{\|A(:,i)\|_2^2}{\|A\|_F^2}, \quad p_j = \frac{\|A(j,:)\|_2^2}{\|A\|_F^2}
+\]
+Sai số tái tạo được tính bằng chuẩn Frobenius:
+\[
+\|A - CUR\|_F^2 = \sum_{i,j} (A_{ij} - (CUR)_{ij})^2
+\]
+CUR giảm chiều hiệu quả, bảo toàn cấu trúc dữ liệu với chi phí tính toán thấp, phù hợp cho dữ liệu lớn.

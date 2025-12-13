@@ -1,0 +1,28 @@
+\section{Dự đoán giá vàng bằng hồi quy tuyến tính}
+\subsection{Phương pháp}
+Hồi quy tuyến tính là một kỹ thuật học máy dự đoán giá trị liên tục dựa trên mối quan hệ tuyến tính giữa biến đầu vào và đầu ra \cite{leskovec2020mining}. Với tập dữ liệu \(\{(x_i, y_i)\}_{i=1}^N\), trong đó \(x_i \in \mathbb{R}^d\) là vector đặc trưng và \(y_i \in \mathbb{R}\) là giá trị mục tiêu, mô hình tìm trọng số \(w \in \mathbb{R}^d\) và độ lệch \(b \in \mathbb{R}\) để tối thiểu hóa hàm mất mát:
+\[
+L(w, b) = \frac{1}{N} \sum_{i=1}^N (y_i - (w^T x_i + b))^2
+\]
+
+Trong \texttt{Task02.ipynb}, chúng tôi sử dụng dữ liệu lịch sử giá vàng từ tệp \texttt{gold\_prices.csv} giai đoạn 2009--2025, gồm các cột \texttt{Date}, \texttt{Buy Price}, \texttt{Sell Price}. Giá trung bình (\texttt{Average Price}) được tính bằng trung bình cộng giữa giá mua và giá bán. Từ chuỗi thời gian, mỗi điểm dữ liệu được biến đổi thành vector đặc trưng 10 chiều sử dụng giá trễ của 10 ngày trước. Mô hình hồi quy tuyến tính từ thư viện Spark ML được huấn luyện bằng solver \texttt{l-bfgs}, với \texttt{maxIter = 100}. Dữ liệu được chia thành tập huấn luyện (70\%) và kiểm tra (30\%).
+
+\subsection{Thực nghiệm}
+Mô hình thể hiện hiệu suất tốt trên tập kiểm tra với RMSE khoảng 0.6--0.8 triệu VND/ounce, MAE khoảng 0.4--0.5 triệu VND/ounce, và hệ số xác định \(R^2\) đạt 0.90--0.95 cho các giá trị \texttt{Buy Price}, \texttt{Sell Price}, và \texttt{Average Price}. Biểu đồ cột (Hình~\ref{fig:task2_bar}) thể hiện so sánh các chỉ số MSE, MAE và \(R^2\) giữa tập huấn luyện và kiểm tra đối với \texttt{Average Price}, minh họa khả năng tổng quát hóa tốt của mô hình.
+
+Ngoài ra, biểu đồ Hình~\ref{fig:task2_loss} mô tả quá trình hội tụ của thuật toán tối ưu trong quá trình huấn luyện hồi quy tuyến tính cho ba giá trị khác nhau. Sự giảm nhanh của MSE theo số vòng lặp xác nhận hiệu quả của solver \texttt{l-bfgs} trong tối ưu hóa hàm mất mát.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\columnwidth]{Content/Task02/images/task2_bar_chart.png}
+\caption{So sánh MSE, MAE, R2 giữa tập huấn luyện và kiểm tra cho giá trung bình.}
+\label{fig:task2_bar}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\columnwidth]{Content/Task02/images/task02_traininglosshistory.png}
+\caption{Training loss qua các vòng lặp cho \texttt{Buy Price}, \texttt{Sell Price}, và \texttt{Average Price}.}
+\label{fig:task2_loss}
+\end{figure}
+\FloatBarrier

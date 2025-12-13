@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" href="../main/style.css">
+    <link rel="shortcut icon" href="../assets/logo-icon.svg"> 
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">
+            <img src="../assets/logo.svg" alt="" id="logo">
+        </a>
+
+        <ul class="navigation">
+            <li class="list">
+                <a href="#">
+                    <img src="../assets/home.svg" alt="" id="home">
+                    <span>Trang chủ</span>
+                </a>
+            </li>
+            <li class="list">
+                <a href="#">
+                    <img src="../assets/people.svg" alt="" id="staff">
+                    <span>Nhân viên</span>
+                </a>
+            </li>
+            <li class="list active">
+                <a href="#">
+                    <img src="../assets/bag-handle.svg" alt="" id="product">
+                    <span>Sản phẩm</span>
+                </a>
+            </li>
+            <li class="list">
+                <a href="#">
+                    <img src="../assets/cart.svg" alt="" id="transaction">
+                    <span>Giao dịch</span>
+                </a>
+            </li>
+            <li class="list">
+                <a href="#">
+                    <img src="../assets/chatbubbles.svg" alt="" id="client">
+                    <span>Khách hàng</span>
+                </a>
+            </li>
+            <li class="list">
+                <a href="#">
+                    <img src="../assets/cellular.svg" alt="" id="report">
+                    <span>Báo cáo</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="menu">
+            <a href="#" id="guide" class="guide"><img src="../assets/compass.svg" alt=""></a>
+            <div class="user_frame">
+                <img id="user" class="user" src="../avatar/admin.png" alt="">
+            </div>
+            <div id="menu-icon"><img src="../assets/menu.svg" alt=""></div>
+        </div>
+
+    </header>
+
+    <main>
+        <a href="#" class="title">Sản phẩm</a>
+            <div class="path">
+                <a href="#">Sản phẩm •</a> 
+                <a href="#">Danh sách</a> 
+            </div>
+        <div class="contain3">
+            <div class="search_btn">
+                <img src="../assets/search.svg" alt="">
+                <input type="text" placeholder="Tìm kiếm">
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category_card contain2" id="mac">
+                <img src="../product/category/store-card-13-mac-nav-202310.png" alt="">
+                <span>Mac</span>
+            </div>
+            <div class="category_card contain2" id="iphone">
+                <img src="../product/category/store-card-13-iphone-nav-202309_GEO_US.png" alt="">
+                <span>iPhone</span>
+            </div>
+            <div class="category_card contain2" id="ipad">
+                <img src="../product/category/store-card-13-ipad-nav-202210.png" alt="">
+                <span>iPad</span>
+            </div>
+            <div class="category_card contain2" id="watch">
+                <img src="../product/category/store-card-13-watch-nav-202309.png" alt="">
+                <span>Apple Watch</span>
+            </div>
+            <div class="category_card contain2" id="vision">
+                <img src="../product/category/store-card-13-vision-pro-nav-202401.png" alt="">
+                <span>Apple Vision Pro</span>
+            </div>
+            <div class="category_card contain2" id="airpods">
+                <img src="../product/category/store-card-13-airpods-nav-202209.png" alt="">
+                <span>AirPods</span>
+            </div>
+            <div class="category_card contain2" id="airtag">
+                <img src="../product/category/store-card-13-airtags-nav-202108.png" alt="">
+                <span>AirTag</span>
+            </div>
+        </div>
+
+        <div class="product_list contain1" id="product_list"></div>
+
+        <div id="loader" style="text-align: center; display: none;">Đang tải thêm sản phẩm...</div>
+        <div id="ender" style="text-align: center"></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" class="indexScript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" class="indexScript"></script>
+    <script src="script.js" type="module"></script>
+</body>
+</html>

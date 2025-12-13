@@ -1,0 +1,103 @@
+graph {
+	Chandigarh [fillcolor=red style=filled]
+	Jharkhand [fillcolor=yellow style=filled]
+	Maharashtra [fillcolor=yellow style=filled]
+	Assam [fillcolor=blue style=filled]
+	"Tamil Nadu" [fillcolor=blue style=filled]
+	Uttarakhand [fillcolor=red style=filled]
+	Delhi [fillcolor=red style=filled]
+	Rajasthan [fillcolor=red style=filled]
+	"Himachal Pradesh" [fillcolor=yellow style=filled]
+	"Madhya Pradesh" [fillcolor=blue style=filled]
+	Pondicherry [fillcolor=red style=filled]
+	Karnataka [fillcolor=green style=filled]
+	Bihar [fillcolor=blue style=filled]
+	"Dadra and Nagar Haveli" [fillcolor=red style=filled]
+	Nagaland [fillcolor=green style=filled]
+	Telangana [fillcolor=blue style=filled]
+	Goa [fillcolor=red style=filled]
+	Mizoram [fillcolor=green style=filled]
+	"Daman and Diu" [fillcolor=red style=filled]
+	Sikkim [fillcolor=green style=filled]
+	Orissa [fillcolor=green style=filled]
+	Gujarat [fillcolor=green style=filled]
+	"Jammu and Kashmir" [fillcolor=red style=filled]
+	"West Bengal" [fillcolor=red style=filled]
+	"Andhra Pradesh" [fillcolor=red style=filled]
+	Punjab [fillcolor=green style=filled]
+	"Andaman and Nicobar Islands" [fillcolor=red style=filled]
+	Chhattisgarh [fillcolor=red style=filled]
+	"Arunachal Pradesh" [fillcolor=red style=filled]
+	Tripura [fillcolor=red style=filled]
+	Meghalaya [fillcolor=red style=filled]
+	Haryana [fillcolor=blue style=filled]
+	"Uttar Pradesh" [fillcolor=green style=filled]
+	Lakshadweep [fillcolor=red style=filled]
+	Kerala [fillcolor=red style=filled]
+	Manipur [fillcolor=red style=filled]
+	Pondicherry -- "Tamil Nadu"
+	Assam -- Meghalaya
+	Goa -- Karnataka
+	Chhattisgarh -- Maharashtra
+	Gujarat -- "Madhya Pradesh"
+	Karnataka -- Kerala
+	Delhi -- Haryana
+	Delhi -- "Uttar Pradesh"
+	"Daman and Diu" -- Gujarat
+	"Himachal Pradesh" -- Uttarakhand
+	"Madhya Pradesh" -- "Uttar Pradesh"
+	Assam -- Nagaland
+	Chhattisgarh -- Telangana
+	Assam -- Tripura
+	"Andhra Pradesh" -- Telangana
+	Maharashtra -- Telangana
+	"Jammu and Kashmir" -- Punjab
+	"Andhra Pradesh" -- Karnataka
+	Kerala -- "Tamil Nadu"
+	Bihar -- Jharkhand
+	"Himachal Pradesh" -- Punjab
+	"Andhra Pradesh" -- "Tamil Nadu"
+	Manipur -- Mizoram
+	Punjab -- Rajasthan
+	Gujarat -- Rajasthan
+	Haryana -- Uttarakhand
+	"Madhya Pradesh" -- Rajasthan
+	Chandigarh -- Haryana
+	Mizoram -- Tripura
+	"Himachal Pradesh" -- "Jammu and Kashmir"
+	"Uttar Pradesh" -- Uttarakhand
+	"Andhra Pradesh" -- Orissa
+	Chhattisgarh -- Orissa
+	Haryana -- Punjab
+	Chhattisgarh -- "Uttar Pradesh"
+	Assam -- "West Bengal"
+	Chhattisgarh -- "Madhya Pradesh"
+	Jharkhand -- Orissa
+	"Dadra and Nagar Haveli" -- Maharashtra
+	"Arunachal Pradesh" -- Nagaland
+	"Himachal Pradesh" -- "Uttar Pradesh"
+	Jharkhand -- "Uttar Pradesh"
+	Rajasthan -- "Uttar Pradesh"
+	Orissa -- Telangana
+	Jharkhand -- "West Bengal"
+	Bihar -- "West Bengal"
+	Assam -- Mizoram
+	Manipur -- Nagaland
+	Gujarat -- Maharashtra
+	Haryana -- "Uttar Pradesh"
+	"Madhya Pradesh" -- Maharashtra
+	Assam -- Manipur
+	Karnataka -- Maharashtra
+	Sikkim -- "West Bengal"
+	Chhattisgarh -- Jharkhand
+	"Arunachal Pradesh" -- Assam
+	Karnataka -- Telangana
+	Bihar -- "Uttar Pradesh"
+	Haryana -- "Himachal Pradesh"
+	Goa -- Maharashtra
+	Karnataka -- "Tamil Nadu"
+	Haryana -- Rajasthan
+	"Dadra and Nagar Haveli" -- Gujarat
+	Chandigarh -- Punjab
+	Orissa -- "West Bengal"
+}

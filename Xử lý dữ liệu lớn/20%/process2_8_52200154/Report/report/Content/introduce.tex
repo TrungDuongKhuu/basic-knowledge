@@ -1,0 +1,32 @@
+\section{Giới thiệu}
+
+Trong thời đại dữ liệu phát triển mạnh mẽ, việc khai thác thông tin từ các tập dữ liệu lớn ngày càng trở nên quan trọng, đặc biệt trong lĩnh vực thương mại điện tử, nơi mà việc hiểu rõ nhu cầu và hành vi của người dùng có thể mang lại lợi thế cạnh tranh lớn. Một trong những ứng dụng nổi bật của khai phá dữ liệu trong lĩnh vực này là hệ thống gợi ý sản phẩm – giúp cá nhân hóa trải nghiệm người dùng và tăng doanh thu cho doanh nghiệp.
+
+Dự án này tập trung vào xây dựng một hệ thống gợi ý dựa trên phương pháp lọc cộng tác (Collaborative Filtering) để đề xuất sản phẩm cho người dùng dựa trên lịch sử đánh giá của các người dùng khác. Phương pháp được triển khai trên nền tảng \textbf{PySpark}, tận dụng khả năng xử lý dữ liệu phân tán để phù hợp với dữ liệu có kích thước lớn.
+
+Mục tiêu chính của dự án là:
+\begin{itemize}
+    \item Cài đặt thuật toán \textbf{Collaborative Filtering} dưới dạng một lớp (class) có thể tái sử dụng, sử dụng hệ số tương quan Pearson để đo độ tương đồng giữa các người dùng.
+    \item Phân chia tập dữ liệu thành tập huấn luyện và tập kiểm tra với tỷ lệ 8:2, tiến hành huấn luyện và đánh giá mô hình.
+    \item Thực hiện thực nghiệm với các giá trị số lượng người dùng tương tự $N \in [2, 16]$ và đánh giá độ chính xác bằng chỉ số RMSE.
+\end{itemize}
+
+\subsection{Mô tả dữ liệu tổng quát}
+
+Tập dữ liệu được sử dụng trong dự án này là \texttt{ratings2k.csv}, chứa thông tin đánh giá sản phẩm từ người dùng. Dữ liệu bao gồm 2365 dòng dữ liệu (sau dòng tiêu đề) với các trường thông tin như sau:
+
+\begin{itemize}
+    \item \textbf{index}: Số thứ tự của dòng dữ liệu.
+    \item \textbf{user}: Mã định danh của người dùng.
+    \item \textbf{item}: Mã định danh của sản phẩm.
+    \item \textbf{rating}: Điểm đánh giá sản phẩm (giá trị từ 0.0 đến 5.0).
+\end{itemize}
+
+Tập dữ liệu này là cơ sở để xây dựng ma trận tiện ích giữa người dùng và sản phẩm, từ đó mô hình lọc cộng tác có thể đưa ra các dự đoán về sở thích cá nhân hóa của người dùng trong tương lai.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\textwidth]{report/Content/figures/review_distribution.png}
+\caption{Phân phối số lượng đánh giá trên mỗi người dùng}
+\label{fig:user_review_dist}
+\end{figure}

@@ -1,0 +1,86 @@
+# ========================
+# OS / System
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# Editor / IDE
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# ========================
+# Build / Cache
+# ========================
+bin/
+obj/
+out/
+dist/
+build/
+target/
+
+# ========================
+# Logs
+# ========================
+*.log
+
+# ========================
+# Virtual Environments
+# ========================
+venv/
+.env/
+__pycache__/
+*.pyc
+
+# ========================
+# Large / Storage folders (QUAN TRỌNG)
+# ========================
+data/
+dataset/
+datasets/
+storage/
+backup/
+archives/
+
+# ========================
+# Media files (KHÔNG push)
+# ========================
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.wav
+*.mp3
+
+# Media & archives
+*.zip
+*.rar
+*.7z
+*.mp4
+*.mp3
+*.m4a
+*.wav
+
+# ========================
+# Disk / VM / Image files
+# ========================
+*.iso
+*.img
+*.vdi
+*.vmdk
+*.qcow2
+
+
+# ========================
+# Secrets
+# ========================
+*.key
+*.pem
+*.crt
+*.secret
+config.local.*

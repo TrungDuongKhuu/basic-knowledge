@@ -1,0 +1,72 @@
+\section{Giảm chiều dữ liệu bằng Thuật toán CUR}
+
+\subsection{Phương pháp}
+
+Thuật toán CUR phân rã một ma trận dữ liệu \( A \in \mathbb{R}^{m \times n} \) thành xấp xỉ:
+\[
+A \approx CUR
+\]
+trong đó:
+\begin{itemize}
+    \item \( C \in \mathbb{R}^{m \times c} \): tập hợp \( c \) cột được chọn từ \( A \),
+    \item \( R \in \mathbb{R}^{r \times n} \): tập hợp \( r \) hàng được chọn từ \( A \),
+    \item \( U \in \mathbb{R}^{c \times r} \): ma trận liên kết được tính từ giao nhau của các hàng và cột đã chọn, thông qua:
+    \[
+    U = W^{\dagger}, \quad \text{với } W = A(I,J) \text{ là giao của các cột } C \text{ và hàng } R
+    \]
+\end{itemize}
+
+Các hàng và cột được chọn ngẫu nhiên, với xác suất chọn tỷ lệ với bình phương chuẩn Euclidean:
+\[
+p_i = \frac{\|A(:,i)\|_2^2}{\|A\|_F^2}, \quad p_j = \frac{\|A(j,:)\|_2^2}{\|A\|_F^2}
+\]
+Điều này đảm bảo rằng các cột/hàng có độ "quan trọng" cao (năng lượng lớn) sẽ có xác suất được chọn cao hơn.
+
+Sai số tái tạo của phép xấp xỉ được đo bằng chuẩn Frobenius:
+\[
+\|A - CUR\|_F^2 = \sum_{i,j} (A_{ij} - (CUR)_{ij})^2
+\]
+
+Khác với phân rã SVD, CUR chỉ cần thao tác trên một phần nhỏ dữ liệu (các hàng/cột chọn lọc), giúp tiết kiệm chi phí tính toán đáng kể. Điều này đặc biệt có lợi cho xử lý dữ liệu lớn hoặc dữ liệu thưa.
+
+\subsection{Thực nghiệm}
+
+Trong \texttt{Task03.ipynb}, chúng tôi tạo một ma trận \( A \in \mathbb{R}^{10000 \times 10} \) gồm các số thực ngẫu nhiên, đại diện cho tập dữ liệu có 10 thuộc tính trên 10.000 mẫu, và lưu vào tệp \texttt{cur\_dataset.csv}.
+
+Thực nghiệm giảm chiều được thực hiện trên môi trường PySpark. Các bước chính bao gồm:
+\begin{itemize}
+    \item Tính xác suất chọn cột và hàng theo công thức trên.
+    \item Chọn ngẫu nhiên 5 cột và 5 hàng từ ma trận \( A \).
+    \item Tính \( U = W^{\dagger} \), rồi xấp xỉ \( A \approx CUR \).
+    \item Đo sai số tái tạo \( \|A - CUR\|_F^2 \).
+\end{itemize}
+
+Quá trình được lặp lại nhiều lần để tính sai số trung bình và đánh giá độ ổn định của thuật toán.
+
+Kết quả cho thấy:
+\begin{itemize}
+    \item Khi giảm xuống 5 chiều: sai số khoảng 3–5\%.
+    \item Khi giảm xuống 4 chiều: sai số tăng nhẹ lên khoảng 6–8\%.
+    \item Khi giảm xuống 3 chiều: sai số dao động từ 9–12\%.
+\end{itemize}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\columnwidth]{Content/Task03/images/task3_bar_chart.png}
+    \caption{Sai số tái tạo ma trận khi giảm chiều bằng CUR}
+    \label{fig:task3}
+\end{figure}
+
+\paragraph{Nhận xét:}
+Biểu đồ cho thấy sự khác biệt nhỏ về sai số trung bình bình phương (MSE) giữa mô hình huấn luyện với dữ liệu gốc 10 chiều và dữ liệu sau khi giảm còn 5 chiều bằng thuật toán CUR. Cụ thể:
+\begin{itemize}
+    \item Với cả ba loại giá: Giá mua, giá bán và giá trung bình, MSE sau khi giảm chiều gần như không thay đổi.
+    \item Sai số chỉ giảm nhẹ ở mô hình sử dụng dữ liệu giảm chiều, chứng tỏ CUR không làm mất mát thông tin đáng kể.
+\end{itemize}
+
+Điều này xác nhận rằng việc giảm chiều bằng CUR không những giữ nguyên được độ chính xác của mô hình, mà còn giúp đơn giản hóa dữ liệu đầu vào, từ đó giảm chi phí tính toán và tăng tốc độ xử lý mà không ảnh hưởng đến hiệu suất dự đoán.
+
+\subsection{Kết luận}
+
+Phân rã CUR là một phương pháp giảm chiều hiệu quả, bảo toàn thông tin quan trọng của dữ liệu với độ chính xác cao, trong khi chỉ sử dụng một phần nhỏ ma trận ban đầu. Nhờ cách chọn hàng/cột thông minh theo xác suất năng lượng, CUR cho phép xử lý dữ liệu lớn với chi phí thấp hơn SVD, đồng thời vẫn duy trì chất lượng tái tạo tốt. Điều này khiến CUR trở thành lựa chọn phù hợp cho các hệ thống phân tán và dữ liệu quy mô lớn.
+

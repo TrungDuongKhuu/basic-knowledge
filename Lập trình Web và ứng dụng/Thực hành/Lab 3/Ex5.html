@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+
+          /* Thiết lập màu nền của navbar thành đen */
+        .navbar {
+            background-color: #303237; 
+        }
+ 
+          /* Căn chỉnh navbar */
+        .navbar-brand {
+            margin-right: auto;
+        }
+      
+          /* Để căn chỉnh các liên kết sang phải */
+        .navbar-nav {
+            margin-left: auto;
+        }
+
+        .header-image {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            max-height: 350px;
+        }
+        .item-image {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            max-height: 400px;
+        }
+    
+        footer {
+            background-color: #303237; /* Màu nền */
+            text-align: center; /* Căn giữa nội dung */
+            padding: 50px 10px 40px 10px; /* Khoảng cách giữa nội dung và viền */
+            color: white; 
+        }
+    </style>
+
+</head>
+<body>
+    <head>
+        <nav class="navbar navbar-expand-md navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#">Start Boostrap</a>
+                <!-- Nút toggle (hamburger) -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </head>
+
+    <main>
+        <div class="container mt-3">
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                <div class="col-md-12 mt-3"></div>
+
+                <div class="col-lg-3 col-md-12 mt-3">
+                    <h1 class="d-md-inline-block d-block"> Shop Name </h1>
+                    <table class="table table-bordered mt-3">
+                        <tbody>
+                            <tr>
+                                <td><a href="#">Category 1</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#">Category 2</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#">Category 3</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="col-lg-9 col-md-12 mt-3">
+                    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://via.placeholder.com/900x350" class="d-block w-100" alt="..." class="head-image">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://via.placeholder.com/900x350" class="d-block w-100" alt="..." class="head-image">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://via.placeholder.com/900x350" class="d-block w-100" alt="..." class="head-image">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-lg-4 col-md-6 mt-3">
+                            <div class="card-deck">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/700x400" class="d-block w-100" alt="..." class="item-image">
+                                    <div class="card-body">
+                                        <h4 class="card-title" style="color: #4C80B9;">Item One</h5>
+                                        <h5 class="card-title">$24.99</h5>
+                                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <small class="text-muted">⭐⭐⭐⭐</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+ 
+                        <div class="col-lg-4 col-md-6 mt-3">
+                            <div class="card-deck">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/700x400" class="d-block w-100" alt="..." class="item-image">
+                                    <div class="card-body">
+                                        <h4 class="card-title" style="color: #4C80B9;">Item Two</h5>
+                                        <h5 class="card-title">$24.99</h5>
+                                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <small class="text-muted">⭐⭐⭐</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-3">
+                            <div class="card-deck">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/700x400" class="d-block w-100" alt="..." class="item-image">
+                                    <div class="card-body">
+                                        <h4 class="card-title" style="color: #4C80B9;">Item Three</h5>
+                                        <h5 class="card-title">$24.99</h5>
+                                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <small class="text-muted">⭐⭐⭐⭐⭐</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-3">
+                            <div class="card-deck">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/700x400" class="d-block w-100" alt="..." class="item-image">
+                                    <div class="card-body">
+                                        <h4 class="card-title" style="color: #4C80B9;">Item Four</h5>
+                                        <h5 class="card-title">$24.99</h5>
+                                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <small class="text-muted">⭐⭐</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-3">
+                            <div class="card-deck">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/700x400" class="d-block w-100" alt="..." class="item-image">
+                                    <div class="card-body">
+                                        <h4 class="card-title" style="color: #4C80B9;">Item Five</h5>
+                                        <h5 class="card-title">$24.99</h5>
+                                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <small class="text-muted">⭐⭐⭐⭐⭐</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-3">
+                            <div class="card-deck">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/700x400" class="d-block w-100" alt="..." class="item-image">
+                                    <div class="card-body">
+                                        <h4 class="card-title" style="color: #4C80B9;">Item Six</h5>
+                                        <h5 class="card-title">$24.99</h5>
+                                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <small class="text-muted">⭐⭐⭐⭐</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md 12"></div>
+            </div>
+        </div>
+    
+    </main>
+
+    <footer>
+        <p>Copyright &copy; Your Website 2017</p>
+    </footer>
+</body>
+</html>

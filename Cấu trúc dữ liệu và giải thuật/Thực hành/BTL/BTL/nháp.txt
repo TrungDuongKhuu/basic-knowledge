@@ -1,0 +1,31 @@
+       Câu 5
+ HashSet<String> resultMovies = new HashSet<>();
+        HashMap<Integer, User> userMap = new HashMap<>();
+        for (User user : users) {
+            userMap.put(user.getId(), user);
+        }
+
+
+        HashMap<Integer, Movie> movieMap = new HashMap<>();
+        for (Movie movie : movies) {
+            movieMap.put(movie.getId(), movie);
+        }
+
+        for (Rating ratingObj : ratings) {
+            if (ratingObj.getRating() == rating) {
+                User user = userMap.get(ratingObj.getUserIDRating());
+                if (user != null && user.getOccupation().equals(occupation) && user.getGender().equals(gender)) {
+                    Movie movie = movieMap.get(ratingObj.getFlimIDRating());
+                    if (movie != null) {
+                        resultMovies.add(movie.getName());
+                    }
+                }
+            }
+        }
+        ArrayList <String> result = new ArrayList<>(resultMovies);
+        sortByName(result);
+        if (result.size() > k) {
+            result = new ArrayList<>(result.subList(0, k));
+        }
+
+        return result; /* change here */

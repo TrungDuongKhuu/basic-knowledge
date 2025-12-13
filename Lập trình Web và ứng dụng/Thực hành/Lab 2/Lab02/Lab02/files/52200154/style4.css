@@ -1,0 +1,40 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#chat {
+    width: 100%;
+    max-width: 500px; 
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+.hoder {
+    margin-bottom: 5px;
+    overflow: hidden;
+}
+
+.hoder .content {
+    background-color: #E3E1E9;
+    border-radius: 10px;
+    padding: 10px;
+    float: left;
+    max-width: 50%;
+    font-size: 20px;
+  }
+  
+.hoder.me .content {
+    background-color: #02B63C;
+    float: right;
+    color: white;
+    font-size: 20px;
+  }
+
+.hoder .content:hover {
+    background-color: #BFBDBF;
+  }
+.hoder.me .content:hover {
+    background-color: #068D32;
+  }

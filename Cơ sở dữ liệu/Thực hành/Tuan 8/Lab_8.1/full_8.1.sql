@@ -1,0 +1,201 @@
+﻿--1. Tạo CSDL, các bảng và các khóa ngoại theo mô tả bên trên.
+CREATE DATABASE QLSV 
+GO
+USE QLSV 
+GO
+CREATE TABLE KHOA 
+(
+	MAKHOA		VARCHAR(10)		PRIMARY KEY,
+	TENKHOA		NVARCHAR(50)	NOT NULL,
+)
+GO
+
+CREATE TABLE SINHVIEN
+(
+	HOSV		NVARCHAR(20)	NOT NULL,
+	TENSV		NVARCHAR(30)	NOT NULL,
+	MASV		VARCHAR(10)		PRIMARY KEY,
+	NGAYSINH	SMALLDATETIME	NOT NULL, 
+	PHAI		VARCHAR(10)		NOT NULL,
+	MAKHOA		VARCHAR(10)		NOT NULL, 
+	CONSTRAINT FK_SINHVIEN_KHOA FOREIGN KEY(MAKHOA) REFERENCES KHOA(MAKHOA)
+)
+GO
+
+CREATE TABLE MONHOC
+(
+	TENMH		NVARCHAR(50)	NOT NULL,
+	MAMH		VARCHAR(10)		PRIMARY KEY,
+	SOTIET		SMALLINT		NOT NULL,
+)
+GO
+
+CREATE TABLE KETQUA 
+(
+	MASV		VARCHAR(10)		,
+	MAMH		VARCHAR(10)		,
+	LANTHI		SMALLINT		,
+	DIEM		FLOAT			NOT NULL,
+	PRIMARY KEY(MASV, MAMH, LANTHI),
+	CONSTRAINT FK_KETQUA_MONHOC	FOREIGN KEY(MAMH) REFERENCES MONHOC(MAMH),
+	CONSTRAINT FK_KETQUA_SINHVIEN FOREIGN KEY(MASV) REFERENCES SINHVIEN(MASV),
+)
+GO
+--1. Viết thủ tục nhập sinh viên mới
+USE QLSV 
+GO
+CREATE PROC NHAP_SV @HO NVARCHAR(20), @TEN NVARCHAR(30), @MASV VARCHAR(10), @NGAYSINH SMALLDATETIME, @PHAI VARCHAR(10), @MAKHOA VARCHAR(10)
+AS 
+	INSERT INTO SINHVIEN VALUES (@HO, @TEN, @MASV, @NGAYSINH, @PHAI, @MAKHOA)
+
+EXEC NHAP_SV 'Hai Phuc','Dung','D001','2000-01-01','Nam','DTVT'
+GO
+--2. Viết thủ tục nhập sinh viên mới có kiểm tra ràng buộc khóa chính, ràng
+--buộc khóa ngoại với bảng Khoa và ràng buộc tuổi của sinh viên lớn hơn
+--hoặc bằng 18 và nhỏ hơn 40.
+USE QLSV 
+GO
+CREATE PROC THEM_SV @HoSV NVARCHAR(20),@TenSV NVARCHAR(30), @MaSV VARCHAR(10), @NgaySinh SMALLDATETIME, @Phai VARCHAR(10), @MaKhoa VARCHAR(10)
+AS
+BEGIN 
+	DECLARE @TUOI INT
+	SET @TUOI = DATEDIFF(YEAR, @NGAYSINH, GETDATE())
+	IF @TUOI >= 18 AND @TUOI < 40
+	BEGIN
+		IF EXISTS (SELECT 1 FROM KHOA WHERE MAKHOA = @MAKHOA)
+		BEGIN 
+			IF NOT EXISTS( SELECT 1 FROM SINHVIEN WHERE MASV = @MASV)
+			BEGIN
+				INSERT INTO SINHVIEN VALUES (@HoSV, @TenSV, @MaSV, @NgaySinh, @Phai, @MaKhoa)
+                PRINT N'Thêm sinh viên thành công'
+			END
+			ELSE
+			BEGIN
+				PRINT N'Mã sinh viên đã tồn tại'
+			END
+		END
+		ELSE
+		BEGIN
+			PRINT N'Mã khoa không tồn tại'
+		END
+	END
+	ELSE
+	BEGIN
+		PRINT N'Tuổi không phù hợp'
+	END
+END
+GO
+--3. Viết thủ tục nhập kết quả của sinh viên có kiểm tra ràng buộc khóa ngoại
+--giữa bảng Ketqua và bảng Sinhvien và bảng Monhoc.
+-- Định nghĩa thủ tục
+USE QLSV 
+GO
+CREATE PROC THEM_KQHT @MaSV VARCHAR(10), @MaMH VARCHAR(10), @LanThi SMALLINT, @Diem FLOAT
+AS
+BEGIN
+    IF EXISTS (SELECT 1 FROM SINHVIEN WHERE MASV = @MaSV)
+    BEGIN
+        IF EXISTS (SELECT 1 FROM MONHOC WHERE MAMH = @MaMH)
+        BEGIN
+            INSERT INTO KETQUA (MASV, MAMH, LANTHI, DIEM)
+            VALUES (@MaSV, @MaMH, @LanThi, @Diem);
+            PRINT N'Nhập kết quả thành công';
+        END
+        ELSE
+        BEGIN
+            PRINT N'Mã môn học không tồn tại';
+        END
+    END
+    ELSE
+    BEGIN
+        PRINT N'Mã sinh viên không tồn tại';
+    END
+END
+GO
+EXEC THEM_KQHT 'SV001', 'MH001', 1, 8.5
+GO
+--4. Viết thủ tục cho biết số lượng sinh viên của khoa có mã nhập vào từ bàn
+--phím.
+USE QLSV 
+GO
+CREATE PROC SLSV @MAKHOA VARCHAR(10)
+AS
+BEGIN
+	SELECT COUNT(DISTINCT MASV) 
+	FROM SINHVIEN 
+	WHERE MAKHOA = @MAKHOA 
+END
+GO
+EXEC SLSV 'QTKD'
+GO
+--5. Viết hàm xem danh sách sinh viên của khoa có mã được nhập vào từ bàn
+--phím
+USE QLSV 
+GO
+CREATE FUNCTION DSSV (@MAKHOA VARCHAR(10))
+RETURNS TABLE
+AS
+RETURN
+(
+	SELECT *
+	FROM SINHVIEN
+	WHERE MAKHOA = @MAKHOA 
+)
+GO
+SELECT * FROM DSSV('QTKD')
+--6. Viết hàm thống kê số lượng sinh viên của mỗi khoa
+USE QLSV 
+GO
+CREATE FUNCTION THONGKE_SLSV()
+RETURNS TABLE
+AS
+RETURN
+(
+	SELECT K.MAKHOA, TENKHOA, COUNT(DISTINCT MASV) AS SLSV
+	FROM KHOA K, SINHVIEN SV
+	WHERE SV.MAKHOA = K.MAKHOA 
+	GROUP BY K.MAKHOA, TENKHOA
+)
+GO
+SELECT * FROM THONGKE_SLSV()
+--7. Viết hàm xem kết quả học tập của sinh viên có mã được nhập từ bàn
+--phím.
+USE QLSV 
+GO
+CREATE FUNCTION KQHT (@MASV VARCHAR(10))
+RETURNS TABLE 
+AS 
+RETURN 
+(	
+	SELECT KQ.MASV, KQ.MAMH, MH.TENMH, KQ.LANTHI, KQ.DIEM
+	FROM KETQUA KQ, MONHOC MH
+	WHERE MASV = @MASV AND KQ.MAMH = MH.MAMH
+)
+GO
+SELECT * FROM KQHT ('S007')
+--8. Viết hàm đếm số lượng sinh viên của khoa có mã khoa được nhập vào từ
+--bàn phím
+USE QLSV 
+GO
+CREATE FUNCTION SLSV_BANPHIM (@MAKHOA VARCHAR(10))
+RETURNS INT
+AS
+BEGIN 
+	DECLARE @SL INT;
+
+	SELECT @SL = COUNT(DISTINCT MASV)
+	FROM SINHVIEN
+	WHERE MAKHOA = @MAKHOA
+
+	RETURN @SL
+END
+GO
+
+DECLARE @MaKhoaNhap VARCHAR(10);
+SET @MaKhoaNhap = 'CNTT'
+
+DECLARE @SoLuongSinhVien INT;
+SET @SoLuongSinhVien = dbo.SLSV_BANPHIM(@MaKhoaNhap)
+
+SELECT @SoLuongSinhVien AS SoLuongSinhVien
+GO

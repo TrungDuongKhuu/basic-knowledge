@@ -1,0 +1,44 @@
+\section{Xếp hạng tầm quan trọng trang web bằng PageRank}
+\subsection{Phương pháp}
+Trong \texttt{Task04.ipynb}, chúng tôi triển khai một trình thu thập dữ liệu web để thu thập các trang con từ \url{https://it.tdtu.edu.vn}, lưu trữ 6,223 cặp URL (cạnh) trong DataFrame của PySpark, loại bỏ các tệp tĩnh như hình ảnh, CSS và JS. Thuật toán PageRank được hiện thực trong lớp \texttt{PageRank}, sử dụng phương pháp lặp với \(\beta = 0.85\), \(\epsilon = 10^{-5}\), và tối đa 50 vòng lặp.
+
+Thuật toán PageRank đánh giá tầm quan trọng của các trang web dựa trên cấu trúc liên kết. Với đồ thị có hướng \( G = (V, E) \), điểm PageRank \( r_i \) của mỗi trang \( i \in V \) được tính theo:
+\begin{equation}
+r_i = \beta \sum_{j \in M(i)} \frac{r_j}{\operatorname{out\_deg}(j)} + \frac{1-\beta}{|V|} + \frac{\beta \cdot \operatorname{leaked\_rank}}{|V|}
+\end{equation}
+trong đó:
+\begin{itemize}
+  \item \(\beta = 0.85\): Xác suất đi theo liên kết.
+  \item \(M(i)\): Tập các trang liên kết đến trang \(i\).
+  \item \(\operatorname{out\_deg}(j)\): Số liên kết ra từ trang \(j\).
+  \item \(\operatorname{leaked\_rank}\): Tổng điểm PageRank của các trang không có liên kết ra.
+  \item \(|V|\): Tổng số trang trong đồ thị.
+\end{itemize}
+
+Thuật toán lặp cho đến khi L1-norm của sự khác biệt giữa hai lần lặp liên tiếp nhỏ hơn \(\epsilon = 10^{-5}\), hoặc sau tối đa 50 vòng lặp. Kết quả được lưu vào tệp \texttt{pagerank.csv}.
+
+\subsection{Thực nghiệm}
+Thuật toán xếp hạng 398 trang, xác định \url{https://it.tdtu.edu.vn} là quan trọng nhất với điểm PageRank 0.0396, tổng điểm PageRank xấp xỉ 1. Kết quả được sắp xếp theo thứ tự giảm dần.
+
+\quad\noindent\textbf{Nhận xét Hình~\ref{fig:task4_bar}:} Biểu đồ cột cho thấy rõ sự vượt trội của trang chủ \url{https://it.tdtu.edu.vn}, với điểm PageRank cao nhất. Các trang còn lại như \texttt{/gioi-thieu}, \texttt{/lien-he}, \texttt{/thong-bao}... có điểm thấp hơn đáng kể, cho thấy số lượng liên kết trỏ về các trang này ít hơn. Điều này phản ánh đúng cấu trúc liên kết tập trung vào trang chủ của hầu hết các trang web tổ chức.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\columnwidth]{Content/Task04/images/task4_bar_chart.png}
+\caption{Điểm PageRank của 10 trang hàng đầu.}
+\label{fig:task4_bar}
+\end{figure}
+
+
+\quad\noindent\textbf{Nhận xét Hình~\ref{fig:task4_convergence}:} Biểu đồ đường thể hiện giá trị L1-norm giữa các vòng lặp liên tiếp giảm nhanh qua từng vòng. Sau khoảng 20 vòng lặp, độ chênh lệch giữa các vector PageRank liên tiếp đã gần bằng không, chứng minh thuật toán hội tụ nhanh và ổn định. Điều này cho thấy cấu trúc liên kết của tập dữ liệu là tương đối chuẩn và không gây ra dao động lớn trong tính toán PageRank.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\columnwidth]{Content/Task04/images/task4_convergence_curve.png}
+\caption{Đường cong hội tụ của PageRank (L1-norm qua các vòng lặp).}
+\label{fig:task4_convergence}
+\end{figure}
+
+
+
+\FloatBarrier

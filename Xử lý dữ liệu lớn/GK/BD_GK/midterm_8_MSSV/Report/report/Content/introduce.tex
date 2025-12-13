@@ -1,0 +1,23 @@
+\section{Giới thiệu}
+Trong thời đại bùng nổ dữ liệu, việc khai thác và phân tích dữ liệu lớn đóng vai trò quan trọng trong nhiều lĩnh vực, từ thương mại điện tử, tài chính, đến y tế và khoa học xã hội. Khai phá dữ liệu từ các tập dữ liệu lớn giúp phát hiện các mẫu hành vi, tối ưu hóa chiến lược kinh doanh và cải thiện trải nghiệm người dùng. Dự án này tập trung vào khai thác dữ liệu từ tập dữ liệu giao dịch mua sắm, trong đó mỗi giao dịch chứa thông tin về khách hàng, ngày mua hàng và các mặt hàng đã mua.
+
+Mục tiêu chính của dự án là ứng dụng các thuật toán khai phá dữ liệu để phân tích và trích xuất thông tin hữu ích từ tập dữ liệu. Cụ thể, chúng em triển khai các thuật toán để:
+\begin{itemize}
+    \item Phát hiện nhóm khách hàng thường xuyên mua sắm cùng nhau vào cùng một ngày bằng thuật toán \textbf{A-Priori}, được triển khai bằng Hadoop MapReduce.
+    \item Xác định các cặp sản phẩm thường xuyên được mua cùng nhau và xây dựng luật kết hợp bằng thuật toán \textbf{PCY (Park-Chen-Yu)}, thực thi với PySpark.
+    \item Tìm kiếm các ngày có giao dịch mua sắm tương đồng dựa trên độ đo Jaccard sử dụng \textbf{MinHashLSH (Locality-Sensitive Hashing)}.
+\end{itemize}
+
+\subsection{Mô tả dữ liệu tổng quát}
+Tập dữ liệu mà chúng em sử dụng trong dự án này có tên là `baskets.csv`, chứa thông tin về các giao dịch mua sắm của khách hàng. Dữ liệu này bao gồm các trường thông tin sau:
+\begin{itemize}
+    \item \textbf{Member\_number}: Số nhận diện của khách hàng.
+    \item \textbf{Date}: Ngày giao dịch (định dạng dd/mm/yyyy).
+    \item \textbf{itemDescription}: Tên sản phẩm đã mua.
+    \item \textbf{year}: Năm của giao dịch.
+    \item \textbf{month}: Tháng của giao dịch.
+    \item \textbf{day}: Ngày trong tháng.
+    \item \textbf{day\_of\_week}: Ngày trong tuần (từ thứ 2 đến chủ nhật).
+\end{itemize}
+
+Tập dữ liệu này là yếu tố chủ chốt cho bài báo cáo phân tích hành vi mua sắm của khách hàng, xác định các sản phẩm được mua cùng nhau và các mối liên hệ giữa các ngày giao dịch.

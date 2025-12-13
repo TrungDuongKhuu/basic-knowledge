@@ -1,0 +1,82 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+body {
+    background-color: #fff8df;
+    padding: 10px;
+}
+
+.form-control {
+    margin: 10px auto;
+    width: 100%;
+    height: 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+}
+.form-control::placeholder {
+    text-indent: 5px; 
+}
+#country:hover {
+    background-color: #fff5cf; /* Màu nền của phần tử khi hover */
+    
+}
+
+#toeic {
+    width: 100%;
+}
+
+form {
+    background-color: white;
+    border: 2px solid #b00c2d;
+    padding: 20px;
+    margin: auto; 
+    max-width: 300px;
+    border-radius: 8px;
+    
+}
+
+button[type="submit"] {
+    color: white;
+    background-color: #dd2c2c;
+
+    border: none;
+    border-radius: 5px;
+    
+    padding: 5px;
+    margin: 20px 0px;
+}
+input[type="radio"]{
+    margin: 10px 0px 10px 0px; 
+    
+}
+button[type="reset"] {
+    color: white;
+    background-color: #e3a73f;
+
+    border: none;
+    border-radius:8px;
+
+    padding: 5px;
+    margin: 20px 0px;
+}
+
+.input-error {
+    color: #bc1313;
+    font-size: 15px;
+    padding: 0px 10px 10px 0px;
+}
+
+input:hover {
+    background-color: #fff5cf;
+}
+
+button[type="reset"]:hover {
+    background-color: #c7933a;
+}
+
+button[type="submit"]:hover {
+    background-color: #910c26;
+}

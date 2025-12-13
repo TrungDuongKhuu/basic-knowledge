@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Canvas Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h2>Interactive Canvas Example</h2>
+  <p>Click on the canvas to change the color of the bouncing ball.</p>
+  
+  <!-- Canvas element with a border -->
+  <canvas id="myCanvas" width="400" height="300" style="border:1px solid #000;"></canvas>
+  
+  <!-- JavaScript code for interactive drawing on the canvas -->
+  <script>
+    var canvas = document.getElementById("myCanvas");
+    var ctx = canvas.getContext("2d");
+
+    // Set initial position and speed for the bouncing ball
+    var x = 50;
+    var y = 50;
+    var speedX = 5;
+    var speedY = 2;
+    var ballRadius = 20;
+    var ballColor = "blue";
+
+    function drawBall() {
+      // Draw the ball
+      ctx.beginPath();
+      ctx.arc(x, y, ballRadius, 0, 2 * Math.PI);
+      ctx.fillStyle = ballColor;
+      ctx.fill();
+      ctx.closePath();
+    }
+
+    function update() {
+      // Update the position of the ball
+      x += speedX;
+      y += speedY;
+
+      // Bounce off the walls
+      if (x + ballRadius > canvas.width || x - ballRadius < 0) {
+        speedX = -speedX;
+        changeBallColor();
+      }
+      if (y + ballRadius > canvas.height || y - ballRadius < 0) {
+        speedY = -speedY;
+        changeBallColor();
+      }
+    }
+
+    function changeBallColor() {
+      // Change the color of the ball randomly
+      var randomColor = getRandomColor();
+      ballColor = randomColor;
+    }
+
+    function getRandomColor() {
+      // Generate a random color in hex format
+      var letters = "0123456789ABCDEF";
+      var color = "#";
+      for (var i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    function animate() {
+      // Clear the canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw and update the ball
+      drawBall();
+      update();
+
+      // Request the next animation frame
+      requestAnimationFrame(animate);
+    }
+
+    // Add click event to change ball color instantly
+    canvas.addEventListener("click", function() {
+      changeBallColor();
+    });
+
+    // Start the animation loop
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+\section{Thuật toán PCY cho mặt hàng phổ biến}
+Trong phần này, chúng em trình bày quy trình triển khai thuật toán PCY (Park-Chen-Yu) để khai phá tập phổ biến và sinh luật kết hợp từ dữ liệu giao dịch sử dụng PySpark. Thuật toán tập trung vào việc giảm không gian tìm kiếm thông qua kỹ thuật băm và quản lý bucket, đạt hiệu suất cao với độ phức tạp O($n^2$). Kết quả thử nghiệm trên tập dữ liệu \texttt{baskets.csv} xác định được các luật có độ tin cậy cao.
+
+\subsection{Giới thiệu}
+Khai thác luật kết hợp (Association Rule Mining) là một kỹ thuật cốt lõi trong phân tích bán lẻ, giúp phát hiện mối quan hệ giữa các sản phẩm trong giỏ hàng. Thuật toán Apriori truyền thống tạo ra rất nhiều cặp ứng viên, dẫn đến chi phí tính toán cao. PCY, do Park et al. đề xuất, sử dụng cơ chế băm để loại bỏ sớm các cặp không phổ biến, giúp cải thiện hiệu suất tính toán. Trong bài báo này, chúng em thực hiện chuyển giao PCY vào môi trường phân tán Apache Spark, tích hợp kỹ thuật đa-hash và khảo sát tác động của tham số số lượng bucket và số hàm băm.
+
+\subsection{Nghiên cứu liên quan}
+Nhiều nghiên cứu đã mở rộng thuật toán PCY, bao gồm:
+\begin{itemize}
+    \item Tối ưu hóa đa-hash để giảm xác suất sai dương.
+    \item Áp dụng trong xử lý dữ liệu luồng.
+    \item Ứng dụng trên các nền tảng xử lý dữ liệu lớn như Hadoop, Spark.
+\end{itemize}
+
+\subsection{Phương pháp tiếp cận}
+\subsubsection{Tiền xử lý dữ liệu}
+Để chuẩn bị dữ liệu cho bài toán khai phá luật kết hợp, các bước tiền xử lý được thực hiện như sau:
+
+\begin{enumerate}
+    \item \textbf{Làm sạch dữ liệu}: Loại bỏ giá trị thiếu và trùng lặp.
+    \item \textbf{Chuẩn hóa mô tả sản phẩm}: Chuyển các mô tả sản phẩm thành chữ thường và loại bỏ khoảng trắng thừa.
+    \item \textbf{Tạo giỏ hàng}: Nhóm dữ liệu theo khách hàng và ngày giao dịch, tạo thành các giỏ hàng.
+    \item \textbf{Lọc giỏ hàng hợp lệ}: Giữ lại các giỏ hàng có ít nhất hai sản phẩm.
+\end{enumerate}
+
+Sau khi hoàn tất các bước tiền xử lý, dữ liệu đã được làm sạch và chuẩn hóa, sẵn sàng cho các bước tiếp theo trong quá trình khai phá luật kết hợp.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Content/Task02/images/Picture1.png}
+    \caption{Kết quả dữ liệu sau khi tiền xử lí dữ liệu}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsubsection{Thuật toán PCY}
+PCY hoạt động theo hai lượt quét:
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Content/Task02/images/Picture2.png}
+    \caption{Quy trình quét của cơ chế PCY}
+    \label{fig:enter-label}
+\end{figure}
+
+Mã giả chi tiết:
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Content/Task02/images/Picture3.png}
+    \caption{Mã giả PCY}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{Cơ chế băm và quản lý bucket}
+
+\textbf{Hàm băm}: $BucketID = hash(item_1 + item_2) \mod b$ \\
+Một bucket được xem là phổ biến nếu Số lần xuất hiện $\geq s \times |T|$.
+
+\subsection{Cài đặt hướng đối tượng (OOP)}
+Lớp \texttt{PCY} chứa toàn bộ quy trình của thuật toán, bao gồm:
+\begin{itemize}
+    \item \textbf{Thuộc tính}:
+    \begin{itemize}
+        \item \texttt{support}, \texttt{confidence}, \texttt{num\_buckets}
+        \item \texttt{user\_col}, \texttt{item\_col}, \texttt{min\_support}
+        \item \texttt{frequent\_items}, \texttt{frequent\_pairs}
+    \end{itemize}
+    \item \textbf{Phương thức}:
+    \begin{itemize}
+        \item \texttt{fit(df)}: Thực thi toàn bộ quy trình PCY.
+        \item \texttt{transform()}: Sinh ra các luật kết hợp từ các cặp phổ biến.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Thực nghiệm}
+\subsubsection{Thiết lập}
+\begin{itemize}
+    \item Dataset: Xử lý với lớp DatasetManager tự định nghĩa
+    \item Tham số: $s = 10\%$, $c = 50\%$, $b = 10$
+\end{itemize}
+
+\subsubsection{Kết quả}
+
+Hệ thống sẽ thực hiện các bước như sau để khai phá luật kết hợp từ dữ liệu:
+\begin{itemize}
+    \item \textbf{Lọc các item phổ biến}: Những item có số lần xuất hiện lớn hơn hoặc bằng \( min\_support \) được giữ lại.
+    
+    \item \textbf{Tiền xử lý dữ liệu}: Dữ liệu ban đầu được lọc theo các item phổ biến để đảm bảo chỉ các mục đủ hỗ trợ được xét tiếp.
+    
+    \item \textbf{Sinh các cặp item trong từng giỏ hàng}: Từ mỗi giỏ hàng, sinh ra tất cả các cặp có thể từ các item phổ biến.
+    
+    \item \textbf{Băm các cặp vào bucket}: Mỗi cặp item được băm vào một bucket theo hàm băm đơn giản để ghi nhận số lần xuất hiện.
+    
+    \item \textbf{Xác định các bucket phổ biến}: Các bucket có số lượng cặp xuất hiện lớn hơn hoặc bằng \( min\_support \) được đánh dấu là phổ biến.
+    
+    \item \textbf{Lọc cặp thuộc bucket phổ biến}: Chỉ những cặp item thuộc bucket phổ biến mới được tiếp tục xét trong pass 2.
+    
+    \item \textbf{Đếm thực tế và lọc cặp phổ biến}: Tiến hành đếm thực sự các cặp và giữ lại các cặp phổ biến.
+    
+    \item \textbf{Sinh luật kết hợp}: Với mỗi cặp phổ biến, tính độ tin cậy (confidence) và giữ lại những luật có độ tin cậy lớn hơn hoặc bằng ngưỡng \( c \).
+\end{itemize}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Content/Task02/images/Picture4.png}
+    \caption{Kết quả luật kết hợp được hình thành}
+    \label{fig:enter-label}
+\end{figure}
+
+Những luật kết hợp phổ biến nhất
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Content/Task02/images/Picture5.png}
+    \caption{Những luật kết hợp phổ biến nhất}
+    \label{fig:enter-label}
+\end{figure}
+Các luật kết hợp có độ tin cậy cao được phát hiện như:
+\begin{itemize}
+    \item \texttt{"coca drinks $\rightarrow$ whole milk"} (78\%)
+    \item 80\% luật liên quan đến \texttt{"whole milk"}, cho thấy mức phổ biến cao.
+\end{itemize}
+\subsection{Nhận xét}
+\textbf{Ưu điểm}:
+\begin{itemize}
+    \item Kỹ thuật bitmap bucket tối ưu hóa bộ nhớ.
+    \item Giảm độ phức tạp từ $O(n^2)$ xuống $O(n + b)$.
+\end{itemize}
+\textbf{Hạn chế}:
+\begin{itemize}
+    \item Chỉ áp dụng cho cặp item, chưa xử lý itemset lớn hơn.
+    \item Giá trị $b$ quá nhỏ gây xung đột, quá lớn gây tiêu tốn bộ nhớ.
+\end{itemize}
+\subsection{So sánh với thuật toán Apriori}
+\begin{center}
+\begin{table}[ht]
+\centering
+\resizebox{0.5\textwidth}{!}{
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Thuật toán} & \textbf{Độ phức tạp} & \textbf{Ưu điểm} \\
+\hline
+PCY & $O(n + b)$ & Tối ưu bộ nhớ bằng kỹ thuật băm \\
+Apriori & $O(n^2)$ & Đơn giản, dễ triển khai \\
+\hline
+\end{tabular}
+}
+\caption{So sánh các thuật toán khai phá luật kết hợp}
+\end{table}
+\end{center}

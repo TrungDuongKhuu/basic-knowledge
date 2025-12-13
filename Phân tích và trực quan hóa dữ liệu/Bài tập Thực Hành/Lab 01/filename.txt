@@ -1,0 +1,24 @@
+Môn h?c này t?p trung vào Truy v?n và Thu th?p Thông tin (Information Retrieval - IR) và các k? thu?t liên quan d?n vi?c xây d?ng, t?i uu hóa, và dánh giá các h? th?ng truy v?n thông tin. Các ch? d? chính trong môn h?c s? giúp sinh viên hi?u rõ v? cách th?c ho?t d?ng c?a các h? th?ng tìm ki?m thông tin, t? co b?n d?n nâng cao, và áp d?ng các phuong pháp khác nhau d? x? lý và phân tích d? li?u.
+
+1. T?p Trung Vào Các Ch? Ð? Sau:
+Thu th?p và truy v?n thông tin: Sinh viên s? h?c v? các v?n d? liên quan d?n truy v?n thông tin nhu mô hình Boolean, mô hình m? r?ng Boolean, và cách th?c xây d?ng ch? m?c (index) cho các b? d? li?u l?n.
+C?u trúc t?p và xây d?ng ch? m?c: H?c cách xây d?ng và t?i uu hóa các c?u trúc ch? m?c cho vi?c truy v?n và thu th?p d? li?u, bao g?m các phuong pháp nhu ch? m?c ngu?c (inverted index) và các c?u trúc ch? m?c khác.
+X? lý tìm ki?m v?i t? di?n và l?i: Th?c hành tìm ki?m trong t? di?n, s? d?ng các t? khóa và x? lý các l?i nhu sai chính t?, l?i phát âm, và tìm ki?m v?i các ký t? d?i di?n.
+Mô hình không gian vector và x?p h?ng: Áp d?ng các mô hình không gian vector d? tính toán d? tuong quan c?a tài li?u v?i truy v?n, và cách tính tf-idf (term frequency - inverse document frequency) d? dánh giá tài li?u.
+Thu th?p và phân tích d? li?u Web: Nghiên c?u cách thu th?p d? li?u t? các ngu?n Web và s? d?ng các k? thu?t nhu phân tích liên k?t và x?p h?ng trang Web.
+Ðánh giá h? th?ng truy h?i thông tin: Cách dánh giá hi?u qu? c?a các h? th?ng truy h?i thông tin, t? các ch? s? nhu d? chính xác (precision), d? bao ph? (recall), d?n ch?t lu?ng h? th?ng và tr?i nghi?m ngu?i dùng.
+M? r?ng truy v?n và ph?n h?i: H?c cách m? r?ng truy v?n d? tìm ki?m thông tin hi?u qu? hon, cung nhu các phuong pháp ph?n h?i khi th?c hi?n tìm ki?m.
+Tìm ki?m trên Web: Sinh viên s? du?c nghiên c?u v? d?c di?m c?a tìm ki?m trên Web, các mô hình kinh t? nhu qu?ng cáo tr?c tuy?n, và các k? thu?t gi?m trùng l?p (duplicate detection) trong tìm ki?m Web.
+2. ?ng D?ng:
+Công c? tìm ki?m: Các k? thu?t trong môn h?c này là n?n t?ng cho vi?c phát tri?n các công c? tìm ki?m thông tin, nhu Google, Bing, ho?c các h? th?ng tìm ki?m trong các linh v?c chuyên bi?t (ví d?: tìm ki?m tài li?u khoa h?c).
+Web Search và SEO: Ki?n th?c v? tìm ki?m Web giúp phát tri?n các công c? và thu?t toán tìm ki?m t?i uu, c?i thi?n tr?i nghi?m ngu?i dùng và t?i uu hóa công c? tìm ki?m (SEO).
+Khai thác d? li?u và phân tích Web: Môn h?c cung c?p các k? thu?t thu th?p và phân tích d? li?u Web, r?t h?u ích trong vi?c xây d?ng các h? th?ng khuy?n ngh?, phân tích th? tru?ng tr?c tuy?n, và nghiên c?u hành vi ngu?i dùng.
+Qu?ng cáo và mô hình kinh t? tìm ki?m: Các k? thu?t tìm ki?m và x?p h?ng tài li?u du?c s? d?ng trong qu?ng cáo tr?c tuy?n (nhu Google Ads), noi các h? th?ng tìm ki?m k?t h?p v?i các mô hình kinh t? d? t?i uu hóa l?i nhu?n qu?ng cáo.
+?ng d?ng trong các h? th?ng thông tin: Các phuong pháp dánh giá và m? r?ng truy v?n có th? du?c s? d?ng trong các h? th?ng qu?n lý thông tin và h? th?ng h? tr? quy?t d?nh.
+3. Vì Sao C?n H?c:
+Cung c?p ki?n th?c n?n t?ng cho ngành tìm ki?m thông tin và Web: Môn h?c cung c?p nh?ng k? nang co b?n cho vi?c phát tri?n và t?i uu hóa các h? th?ng tìm ki?m thông tin, m?t ph?n quan tr?ng trong ngành công ngh? thông tin hi?n d?i.
+Phát tri?n các h? th?ng tìm ki?m hi?u qu?: V?i s? gia tang kh?i lu?ng thông tin trên m?ng, vi?c hi?u và xây d?ng các h? th?ng tìm ki?m hi?u qu? là r?t quan tr?ng d? x? lý và tìm ki?m thông tin có giá tr? trong m?t lu?ng l?n d? li?u.
+Co h?i ngh? nghi?p: Các k? nang tìm ki?m thông tin và phân tích Web m? ra co h?i ngh? nghi?p trong nhi?u linh v?c, t? phát tri?n công c? tìm ki?m, d?n t?i uu hóa công c? tìm ki?m (SEO), khai thác d? li?u, phân tích th? tru?ng, và các công ty công ngh?.
+Nâng cao k? nang dánh giá và c?i thi?n h? th?ng: Vi?c h?c cách dánh giá hi?u qu? các h? th?ng truy h?i thông tin s? giúp sinh viên hi?u rõ các y?u t? quy?t d?nh trong vi?c xây d?ng và c?i thi?n h? th?ng thông tin, t? d? chính xác d?n tr?i nghi?m ngu?i dùng.
+4. Tóm L?i:
+Môn h?c này trang b? cho sinh viên nh?ng ki?n th?c quan tr?ng v? cách xây d?ng, t?i uu hóa và dánh giá các h? th?ng tìm ki?m thông tin, m?t linh v?c c?t lõi trong công ngh? thông tin ngày nay. Các k? thu?t trong môn h?c có ?ng d?ng r?ng rãi, t? tìm ki?m tài li?u khoa h?c d?n phát tri?n các công c? tìm ki?m Web và qu?ng cáo tr?c tuy?n. H?c môn này s? giúp sinh viên n?m b?t du?c các công ngh? co b?n và nâng cao trong ngành tìm ki?m thông tin và Web, cung nhu phát tri?n các k? nang phân tích, dánh giá và t?i uu hóa h? th?ng thông tin.

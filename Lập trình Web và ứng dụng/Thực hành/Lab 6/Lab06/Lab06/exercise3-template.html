@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Suggestion with Ajax and PHP</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 my-5 mx-auto border rounded px-3 py-3">
+                <h6 class="text-center mb-3">Gợi ý tên quốc gia</h6>
+                <input oninput="suggest(this.value)" type="text" class="form-control" placeholder="Nhập ít nhất 2 ký tự">
+                <ul id="suggestions" class="list-group my-2">
+                    <!-- Suggestions will be populated dynamically using Ajax -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        function suggest(inputText) {
+            $.ajax({
+                url: 'suggest.php', 
+                type: 'POST',
+                data: { keyword: inputText },
+                success: function(response) {
+                    $('#suggestions').empty();
+                    var suggestions = JSON.parse(response);
+                    suggestions.forEach(function(country) {
+                        $('#suggestions').append('<li class="list-group-item">' + country + '</li>');
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>

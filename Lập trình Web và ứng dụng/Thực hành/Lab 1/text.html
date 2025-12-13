@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Form</title>
+<style>
+    form {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    label {
+        display: block;
+        margin-bottom: 5px;
+    }
+    input[type="text"], input[type="email"], input[type="date"], input[type="time"], select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+</style>
+</head>
+<body>
+    <form id="registerForm" action="https://web-503073.herokuapp.com/lab01/register.php" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        
+        <label for="birthday">Birthday:</label>
+        <input type="date" id="birthday" name="birthday" required>
+        
+        <label for="birthtime">Birthtime:</label>
+        <input type="time" id="birthtime" name="birthtime" required>
+        
+        <label for="gender">Gender:</label>
+        <input type="radio" id="male" name="gender" value="male" required>
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female" required>
+        <label for="female">Female</label>
+        
+        <label for="country">Country:</label>
+        <select id="country" name="country" required>
+            <option value="USA">USA</option>
+            <option value="Canada">Canada</option>
+            <option value="UK">UK</option>
+            <!-- Add more options as needed -->
+        </select>
+        
+        <label for="favorite_ide">Favorite IDE:</label>
+        <select id="favorite_ide" name="favorite_ide" required>
+            <option value="VSCode">VSCode</option>
+            <option value="SublimeText">Sublime Text</option>
+            <option value="PyCharm">PyCharm</option>
+            <!-- Add more options as needed -->
+        </select>
+        
+        <label for="toeic">TOEIC Score:</label>
+        <input type="number" id="toeic" name="toeic" min="5" max="990" step="5" required>
+        
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        
+        <button type="submit">Submit</button>
+        <button type="button" onclick="resetForm()">Again</button>
+    </form>
+
+    <script>
+        function resetForm() {
+            document.getElementById("registerForm").reset();
+        }
+    </script>
+</body>
+</html>

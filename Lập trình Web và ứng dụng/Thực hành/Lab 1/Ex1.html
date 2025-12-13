@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>  
+    <style>
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        .day-cell {
+            font-weight: bold;
+            color: rgb(7, 67, 195);
+        }
+        .lab-cell {
+            background-color: rgb(249, 230, 138);
+        }
+        .null-cell {
+            background-color: rgb(209, 209, 209);
+        }
+        .lunch-cell{
+            background-color: rgb(184, 233, 96);
+        }
+        caption {
+            caption-side: top;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: rgb(7, 67, 195);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <table border="1" margin-top: 20px;>
+        <caption>STUDENT SCHEDULE</caption>
+        <tr>
+            <th class ="day-cell"> DAY/PERIOD </th>
+            <th>I</th>
+            <th>II</th>
+            <th rowspan="8" class ="lunch-cell">LUNCH</th>
+            <th>III</th>
+            <th>IV</th>
+        </tr>
+        <tr>
+            <td class = "day-cell">MONDAY</td>
+            <td>Math</td>
+            <td>Physics</td>
+            <td colspan="2" rowspan="2" class="null-cell"> </td>
+        </tr>
+        <tr>
+            <td class = "day-cell">TUESDAY</td>
+            <td colspan="2" class ="lab-cell">LAB</td>
+        </tr>
+        <tr>
+            <td class = "day-cell">WEDNESDAY</td>
+            <td>History</td>
+            <td>Music</td>
+            <td colspan="2">SEMINAR</td>
+        </tr>
+        <tr>
+            <td class = "day-cell">THURSDAY</td>
+            <td>Physical Education</td>
+            <td>Swimming</td>
+            <td>Chemistry</td>
+            <td>Biolody</td>
+        </tr>
+        <tr>
+            <td class = "day-cell">FRIDAY</td>
+            <td colspan="2" class ="lab-cell">LAB</td>
+            <td>Geography</td>
+            <td>Informatics</td>
+        </tr>
+        <tr>
+            <td class = "day-cell">SATURDAY</td>
+            <td>Math</td>
+            <td>Physics</td>
+            <td colspan="2" class ="lab-cell">LAB</td>
+        </tr>
+        <tr>
+            <td class = "day-cell">SUNDAY</td>
+            <td colspan="2" class = "null-cell"></td>
+            <td class = "null-cell"></td>
+            <td>Homework</td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,58 @@
+1\. Viết thủ tục cho biết số lượng sinh viên của khoa có mã nhập vào từ bàn
+phím.
+create proceducre caua  @maKhoa varchar(10)
+AS
+BEGIN
+	DECLARE @SoLuongSinhVien INT
+    	SELECT @SoLuongSinhVien = COUNT(*)
+    	FROM SINHVIEN, KHOA 
+    	WHERE KHOA.makhoa = @maKhoa AND KHOA.makhoa = SINHVIEN.makhoa 
+PRINT N'Số lượng sinh viên của khoa' 
+END
+
+2\. Viết hàm xem danh sách sinh viên của khoa có mã được nhập vào từ bàn phím
+CREATE FUNCTION caub (@maKhoa varchar(10))
+RETURNS TABLE
+AS
+RETURN (
+    SELECT hoSV, tenSV, maSV, ngaysinh, phai
+    FROM SINHVIEN
+    WHERE makhoa = @maKhoa
+)
+
+3\. Viết hàm thống kê số lượng sinh viên của mỗi khoa
+CREATE FUNCTION cauc ()
+RETURNS TABLE
+AS
+RETURN (
+    SELECT KHOA.makhoa, KHOA.tenkhoa, COUNT(SINHVIEN.maSV) AS SoLuongSinhVien
+    FROM KHOA, SINHVIEN
+    WHERE KHOA.makhoa = SINHVIEN.makhoa
+    GROUP BY KHOA.makhoa, KHOA.tenkhoa
+)
+
+4\. Viết hàm xem kết quả học tập của sinh viên có mã được nhập từ bàn phím.
+CREATE FUNCTION caud (@maSV varchar(10))
+RETURNS TABLE
+AS
+RETURN (
+    SELECT SINHVIEN.maSV, SINHVIEN.hoSV, SINHVIEN.tenSV, MONHOC.tenMH, KETQUA.lanthi, KETQUA.diem
+    FROM SINHVIEN, KETQUA, MONHOC
+    WHERE SINHVIEN.maSV = KETQUA.maSV AND KETQUA.maMH = MONHOC.maMH AND SINHVIEN.maSV = @maSV
+)
+
+5\. Viết hàm đếm số lượng sinh viên của khoa có mã khoa được nhập vào từ bàn
+phím
+CREATE FUNCTION caue (@maKhoa varchar(10))
+RETURNS INT
+AS
+BEGIN
+    DECLARE @SoLuongSinhVien INT;
+
+    SELECT @SoLuongSinhVien = COUNT(*)
+    FROM SINHVIEN
+    WHERE makhoa = @maKhoa
+
+    RETURN @SoLuongSinhVien
+END
+

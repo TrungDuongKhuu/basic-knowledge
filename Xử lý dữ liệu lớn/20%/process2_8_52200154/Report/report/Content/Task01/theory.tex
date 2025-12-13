@@ -1,0 +1,78 @@
+\section{Lý thuyết nền tảng}
+
+\subsection{Hệ thống gợi ý và bài toán lọc cộng tác}
+
+Hệ thống gợi ý (Recommender Systems) là một thành phần cốt lõi trong các nền tảng như Amazon, Netflix, và YouTube nhằm cá nhân hóa trải nghiệm người dùng. Bài toán đặt ra là: với một tập người dùng $\mathcal{X}$, một tập các sản phẩm $\mathcal{S}$, và một hàm tiện ích $u: \mathcal{X} \times \mathcal{S} \rightarrow \mathbb{R}$, làm sao dự đoán các giá trị chưa biết trong ma trận tiện ích?
+
+Lọc cộng tác (Collaborative Filtering - CF) là phương pháp khai thác lịch sử hành vi người dùng (ratings) mà không yêu cầu thông tin nội dung sản phẩm. Hai hướng tiếp cận phổ biến gồm:
+\begin{itemize}
+    \item \textbf{User-based CF}: tìm người dùng tương tự.
+    \item \textbf{Item-based CF}: tìm sản phẩm tương tự.
+\end{itemize}
+
+\subsection{Ma trận tiện ích và tính tương tự}
+
+Ma trận tiện ích $R \in \mathbb{R}^{m \times n}$ chứa các đánh giá $r_{u,i}$ từ người dùng $u$ đến sản phẩm $i$, nhưng thường rất thưa. Để xác định độ tương tự giữa hai người dùng hoặc hai sản phẩm, một số metric phổ biến gồm:
+
+\begin{itemize}
+    \item \textbf{Jaccard Similarity}: phù hợp khi dữ liệu nhị phân (đã/không tương tác).
+    \item \textbf{Cosine Similarity}:
+    \[
+    \text{sim}_{\text{cos}}(x, y) = \frac{\vec{x} \cdot \vec{y}}{\|\vec{x}\|\|\vec{y}\|}
+    \]
+    Nhưng dễ bị sai lệch nếu có nhiều giá trị bị thiếu.
+    \item \textbf{Pearson Correlation} (được sử dụng trong đề): 
+\end{itemize}
+
+\begin{equation}
+\text{sim}_{\text{pearson}}(u, v) = 
+\frac{
+    \sum\limits_{i \in I_{uv}} (r_{u,i} - \bar{r}_u)(r_{v,i} - \bar{r}_v)
+}{
+    \sqrt{
+        \sum\limits_{i \in I_{uv}} (r_{u,i} - \bar{r}_u)^2
+    } 
+    \sqrt{
+        \sum\limits_{i \in I_{uv}} (r_{v,i} - \bar{r}_v)^2
+    }
+}
+\label{eq:pearson}
+\end{equation}
+
+\noindent
+Trong đó:
+\begin{itemize}
+    \item $I_{uv}$ là tập item mà cả $u$ và $v$ đã đánh giá.
+    \item $r_{u,i}$ là điểm đánh giá của người dùng $u$ với item $i$.
+    \item $\bar{r}_u$ là điểm đánh giá trung bình của người dùng $u$.
+\end{itemize}
+
+\subsection{Dự đoán đánh giá với User-based k-Nearest Neighbors}
+
+Sau khi tìm $k$ người dùng tương tự nhất với người dùng $u$, ta dự đoán điểm đánh giá cho item $i$ như sau:
+
+\[
+\hat{r}_{u,i} = \bar{r}_u + \frac{\sum\limits_{v \in N_k(u)} \text{sim}(u,v)(r_{v,i} - \bar{r}_v)}{\sum\limits_{v \in N_k(u)} |\text{sim}(u,v)|}
+\]
+
+\subsection{Đánh giá mô hình}
+
+Chất lượng gợi ý được đánh giá qua sai số bình phương trung bình căn (RMSE):
+
+\[
+\text{RMSE} = \sqrt{\frac{1}{n} \sum\limits_{i=1}^{n} (\hat{r}_i - r_i)^2}
+\]
+
+Đây là thước đo quan trọng để kiểm định độ chính xác của hệ thống khuyến nghị, đặc biệt trong các bài toán hồi quy.
+
+\subsection{Thách thức trong lọc cộng tác}
+
+\begin{itemize}
+    \item \textbf{Sparsity}: ma trận tiện ích thường rất thưa.
+    \item \textbf{Cold start}: người dùng mới hoặc sản phẩm mới chưa có lịch sử.
+    \item \textbf{Scalability}: với hệ thống lớn, việc tính tương tự giữa hàng triệu người dùng là rất tốn kém.
+\end{itemize}
+
+\subsection{Tổng kết}
+
+Lọc cộng tác là nền tảng hiệu quả cho hệ thống khuyến nghị nhờ khả năng khai thác hành vi tập thể. Tuy nhiên, để nâng cao hiệu năng, cần xử lý thách thức về dữ liệu thưa, mở rộng sang mô hình lai (hybrid), và tăng cường khả năng tính toán với các thư viện phân tán như PySpark.

@@ -1,0 +1,183 @@
+\usepackage{float}
+\section{Hiện thực thuật toán Collaborative Filtering}
+
+\subsection{Mô tả chung}
+
+Chúng tôi triển khai thuật toán \textbf{User-based Collaborative Filtering} để dự đoán điểm đánh giá của người dùng cho các sản phẩm chưa từng đánh giá. Toàn bộ quy trình được tổ chức và đóng gói trong lớp \texttt{CollaborativeFiltering}, cho phép thực hiện tuần tự các bước: chuẩn hóa dữ liệu, tính toán tương đồng, dự đoán và đánh giá mô hình.
+
+Lớp \texttt{CollaborativeFiltering} được thiết kế theo kiến trúc hướng đối tượng, giúp mã nguồn dễ bảo trì và mở rộng. Việc triển khai kết hợp giữa \texttt{PySpark} (xử lý dữ liệu lớn) và \texttt{NumPy} (tính toán ma trận).
+
+\subsection{Chi tiết lớp \texttt{CollaborativeFiltering}}
+
+Lớp \texttt{CollaborativeFiltering} hiện thực toàn bộ quy trình của thuật toán User-based Collaborative Filtering. Dưới đây là mô tả chi tiết các thành phần trong lớp:
+
+\paragraph{Thuộc tính (Attributes)}
+
+\begin{itemize}
+    \item \texttt{k\_neighbors}: Số lượng người dùng tương đồng (top-k) được sử dụng trong dự đoán.
+    \item \texttt{data}: Dữ liệu huấn luyện ở dạng PySpark DataFrame chứa các cột \texttt{user}, \texttt{item}, \texttt{rating}.
+    \item \texttt{user\_ids}, \texttt{item\_ids}: Danh sách các ID người dùng và sản phẩm, được trích xuất duy nhất từ dữ liệu đầu vào.
+    \item \texttt{data\_normalized}: Dữ liệu đã được chuẩn hóa (mean-centered) theo từng người dùng, tức là rating đã trừ đi trung bình rating của người dùng đó.
+    \item \texttt{utility\_matrix}: Ma trận tiện ích (user-item) dưới dạng NumPy array, phục vụ cho việc tính toán ma trận tương đồng và dự đoán.
+    \item \texttt{similarity\_matrix}: Ma trận tương đồng giữa các người dùng, được tính bằng hệ số tương quan Pearson giữa các hàng của ma trận tiện ích.
+\end{itemize}
+
+\paragraph{Phương thức (Methods)}
+
+\begin{itemize}
+    \item \texttt{\_\_init\_\_(N, dataframe)}: 
+    Khởi tạo đối tượng với số lượng người dùng tương đồng \texttt{N} và dữ liệu đầu vào. Thực hiện chuẩn hóa dữ liệu, xây dựng ma trận tiện ích và tính toán ma trận tương đồng người dùng.
+
+    \item \texttt{\_build\_utility\_matrix(data)}: 
+    Xây dựng ma trận tiện ích từ dữ liệu huấn luyện bằng cách pivot dữ liệu theo \texttt{user} và \texttt{item}, điền các giá trị thiếu bằng 0, sau đó chuyển đổi thành NumPy array.
+
+    \item \texttt{\_compute\_similarity()}: 
+    Tính ma trận tương đồng giữa người dùng dựa trên hệ số tương quan Pearson giữa các hàng của ma trận tiện ích NumPy. Xử lý các giá trị NaN bằng cách thay thế bằng 0.
+
+    \item \texttt{predict(user\_id, num\_recommendations)}: 
+    Với một người dùng cụ thể:
+    \begin{itemize}
+        \item Xác định các sản phẩm mà người dùng chưa đánh giá.
+        \item Tìm $k$ người dùng tương đồng nhất dựa trên ma trận tương đồng.
+        \item Dự đoán điểm đánh giá cho các sản phẩm chưa đánh giá bằng trung bình trọng số từ điểm đánh giá của những người dùng tương đồng.
+        \item Trả về một PySpark DataFrame gồm các \texttt{item} và \texttt{score} (điểm dự đoán), sắp xếp theo thứ tự giảm dần điểm số.
+    \end{itemize}
+
+    \item \texttt{get\_original\_matrix()}: 
+    Trả về ma trận tiện ích gốc (chưa chuẩn hóa) ở dạng Spark DataFrame, được pivot theo các \texttt{item}.
+
+    \item \texttt{get\_mean\_centered\_matrix()}: 
+    Trả về ma trận tiện ích đã chuẩn hóa (đã trừ đi trung bình rating theo người dùng) ở dạng Spark DataFrame.
+\end{itemize}
+
+\subsection{Cơ chế hoạt động}
+
+Sau khi khởi tạo lớp \texttt{CollaborativeFiltering}, hệ thống thực hiện các bước sau:
+
+\begin{enumerate}
+    \item Từ tập dữ liệu huấn luyện, xây dựng ma trận người dùng – sản phẩm.
+    \item Chuẩn hóa dữ liệu bằng cách trừ trung bình rating của từng người dùng.
+    \item Tính toán độ tương đồng giữa người dùng bằng hệ số Pearson.
+    \item Khi nhận yêu cầu dự đoán, tìm $k$ người dùng tương tự nhất, tổng hợp đánh giá có trọng số để dự đoán điểm cho các mục chưa được đánh giá.
+\end{enumerate}
+
+\subsection{Đánh giá mô hình}
+
+Trước khi đánh giá hiệu suất, chúng tôi tiến hành xử lý và quan sát một số đặc trưng của dữ liệu đầu vào. Tập dữ liệu được tải từ tệp \texttt{ratings2k.csv}, chứa các cột: \texttt{user}, \texttt{item}, \texttt{rating}. Sau khi tiền xử lý, chúng tôi tiến hành các bước như sau:
+
+\paragraph{1. Trích xuất ma trận gốc và chuẩn hóa}
+Sau khi khởi tạo lớp \texttt{Collab}, chúng tôi thu được:
+
+\begin{itemize}
+    \item Ma trận gốc \textbf{(Original Matrix)} thể hiện điểm đánh giá ban đầu của người dùng đối với từng sản phẩm.
+
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{report/Content/Task01/images/original_matrix.png}
+    \caption{Ma trận tiện ích gốc (Original Utility Matrix)}
+    \label{fig:original_matrix}
+    \end{figure}
+
+    \item Ma trận chuẩn hóa \textbf{(Mean-centered Utility Matrix)} thể hiện phần sai lệch của mỗi đánh giá so với trung bình đánh giá của chính người dùng đó.
+
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{report/Content/Task01/images/mean_centered_matrix.png}
+    \caption{Ma trận tiện ích sau chuẩn hóa (Mean-centered Utility Matrix)}
+    \label{fig:mean_centered_matrix}
+    \end{figure}
+\end{itemize}
+
+\paragraph{2. Dự đoán thử cho một số người dùng}
+Chúng tôi tiến hành gọi phương thức \texttt{predict} cho một số người dùng cụ thể (ví dụ: ID = 1, 20, 50, 70) với số lượng gợi ý là 5 sản phẩm. Bảng sau minh họa kết quả cho người dùng có ID = 50:
+
+\begin{table}[h]
+\centering
+\caption{Top-5 mục được gợi ý cho người dùng ID = 50}
+\label{tab:recommend}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Item ID} & \textbf{Score (Dự đoán)} \\
+\hline
+12 & 5.0 \\
+311 & 5.0 \\
+176 & 4.679 \\
+323 & 4.631 \\
+193 & 4.593 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.25\textwidth]{report/Content/Task01/images/prdiction_1_20.png}
+\caption{Hình ảnh điểm dự đoán top-5 sản phẩm cho userID = 1, 20}
+\label{fig:prediction_user1_20}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.25\textwidth]{report/Content/Task01/images/prediction_50_70.png}
+\caption{Hình ảnh điểm dự đoán top-5 sản phẩm cho userID = 50, 70}
+\label{fig:prediction_user50_70}
+\end{figure}
+
+\paragraph{3. Chia tập dữ liệu}
+Toàn bộ tập dữ liệu được chia ngẫu nhiên thành hai phần:
+\begin{itemize}
+    \item \textbf{Tập huấn luyện (80\%)}: Sử dụng để xây dựng mô hình, tạo ma trận tiện ích và tính toán tương đồng người dùng.
+    \item \textbf{Tập kiểm tra (20\%)}: Sử dụng để đánh giá chất lượng dự đoán của mô hình.
+\end{itemize}
+
+\paragraph{4. Đánh giá hiệu suất với RMSE}
+Chúng tôi sử dụng chỉ số RMSE (Root Mean Square Error) để đo độ sai lệch giữa giá trị dự đoán và thực tế trên tập kiểm tra. Việc đánh giá được thực hiện với các giá trị $k$ (số người dùng tương tự) từ 2 đến 16.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\textwidth]{report/Content/Task01/images/RMSE_result.png} 
+\caption{Giá trị RMSE tương ứng với từng giá trị $k$ (số người dùng tương tự)}
+\label{fig:rmse_values}
+\end{figure}
+
+Từ biểu đồ, có thể quan sát thấy rằng:
+\begin{itemize}
+    \item RMSE giảm dần khi số lượng người dùng tương tự $k$ tăng, chứng tỏ mô hình có khả năng cải thiện dự đoán khi sử dụng nhiều thông tin hơn từ các người dùng gần.
+    \item Giá trị RMSE giảm mạnh từ $k = 2$ đến $k = 10$, trong đó:
+    \begin{itemize}
+        \item RMSE giảm từ \textbf{2.962} (k = 2) xuống \textbf{1.913} (k = 10).
+        \item Sau đó tốc độ cải thiện chậm lại, từ $k = 11$ đến $k = 16$ RMSE dao động nhẹ quanh mức thấp.
+    \end{itemize}
+    \item Giá trị RMSE thấp nhất đạt được tại \textbf{k = 16} với mức \textbf{1.619}, cho thấy hiệu suất dự đoán tốt nhất khi xem xét 16 người dùng tương đồng.
+\end{itemize}
+
+Như vậy, việc lựa chọn giá trị $k$ ảnh hưởng đáng kể đến chất lượng dự đoán của mô hình. Tuy nhiên, tăng $k$ cũng đồng nghĩa với chi phí tính toán cao hơn, nên cần cân nhắc giữa hiệu suất và tốc độ trong ứng dụng thực tế.
+
+
+
+\paragraph{Ngoài ra: Phân tích sâu hơn về ảnh hưởng của số lượng người dùng tương đồng}
+
+Bên cạnh kết quả đánh giá chính với các giá trị $k$ nhỏ, chúng tôi thực hiện phân tích mở rộng với $k$ tăng lên đến 65 để quan sát xu hướng thay đổi RMSE trên phạm vi rộng hơn.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\textwidth]{report/Content/Task01/images/RMSE_65.png} 
+\caption{Biểu đồ RMSE theo số người dùng tương đồng $k$ từ 0 đến 65}
+\label{fig:rmse_line_updated}
+\end{figure}
+
+Từ biểu đồ, có thể rút ra một số nhận xét như sau:
+\begin{itemize}
+    \item RMSE giảm nhanh từ mức cao \textbf{3.7} tại $k=0$ xuống còn khoảng \textbf{1.263} tại $k=25$, thể hiện rõ lợi ích của việc kết hợp thông tin từ nhiều người dùng tương đồng.
+    \item Sau đó, RMSE tiếp tục giảm nhưng với tốc độ chậm hơn, đạt mức thấp nhất \textbf{1.084} tại $k=65$.
+    \item Hiện tượng giảm lợi ích cận biên xuất hiện rõ khi tăng $k$ vượt quá 25, tức là việc bổ sung thêm người dùng tương đồng chỉ mang lại cải thiện rất nhỏ về độ chính xác.
+    \item Do đó, lựa chọn $k$ trong khoảng từ 25 đến 65 được xem là phù hợp, cân bằng giữa hiệu suất mô hình và chi phí tính toán.
+\end{itemize}
+
+Kết quả này giúp chúng tôi có cái nhìn toàn diện hơn về ảnh hưởng của tham số $k$, từ đó điều chỉnh linh hoạt cho phù hợp với từng ứng dụng thực tế.
+
+\subsection{Nhận xét}
+
+Lớp \texttt{CollaborativeFiltering} giúp tổ chức toàn bộ pipeline dự đoán dưới dạng hướng đối tượng một cách rõ ràng và hiệu quả. Mô hình hoạt động tốt khi dữ liệu được xử lý chuẩn hóa đúng cách, và kết quả gợi ý phản ánh sở thích của người dùng dựa trên các người dùng có hành vi tương tự.
+
+Tuy nhiên, mô hnh gp gii hn v hiu sut khi kch thc dliu ln, c bit trong khâu tnh toán ma trn tng ng. Điều này có thể khắc phục bằng các tối ưu hóa phân tán hoặc sử dụng các phép xấp xỉ thay cho Pearson đầy đủ.
+

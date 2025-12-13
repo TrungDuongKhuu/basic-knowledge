@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>  
+    <style>
+        a{
+            text-decoration: none;
+        }
+    
+        table{
+            border: 2px solid #ddd;
+            text-align: left;
+        }
+        .input-container {
+            position: relative;
+        }
+    
+        .input-container label {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    
+        .input-container textarea {
+            margin-top: 20px; /* Khoảng cách giữa nhãn và ô nhập */
+        }
+    </style>
+</head>
+<body>
+    <form action="https://web-503073-wiolshzi6q-uc.a.run.app/lab01/register" method="POST">
+        <table>
+            <tr>
+                <td>
+                    <label for="fullname">Your Name</label>
+                </td>
+                <td>
+                    <input type="text" id = "fullname" name="name" placeholder="Full Name" required>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="email">Email</label>
+                </td>
+                <td>
+                    <input type="text" id="email" name="email" placeholder="Email" required>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="birthday">Birthday</label>
+                </td>
+                <td>
+                    <input type="date" id="birthday" name="birthday" required>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="birthtime">Birthtime</label>
+                </td>
+                <td>
+                    <input type="time" id="birthtime" name="birthtime" required>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="gender">Gender</label>
+                </td>
+                <td>
+                    <input type="radio" id="male" name="gender" value="male" required>
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="female" required>
+                    <label for="female">Female</label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="form">From</label>
+                </td>
+                <td>
+                    <select id="country" name="country" required>
+                        <option value="">Select a country</option>
+                        <optgroup label="Asia" style="color: gray; font-weight: normal;">
+                            <option  value="Vietnam">Vietnam</option>
+                            <option  value="Laos">Laos</option>
+                            <option  value="Cambodia">Cambodia</option>
+                            <option  value="Singapore">Singapore</option>
+                        </optgroup>    
+                        <optgroup label="Europe" style="color: gray; font-weight: normal;">
+                            <option  value="France">France</option>
+                            <option  value="Beigium">Beigium</option>
+                            <option  value="Italy">Italy</option>
+                            <option  value="Finland">Finland</option>
+                            <option  value="Ireland">Ireland</option>
+                        </optgroup>   
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="favorite_ide">Favorite IDE</label>
+                </td>
+                <td>
+                    <input type="checkbox" id="Visual Studio Code" name="favorite_ide" value="Visual Studio Code" required>
+                    <label for="Visual Studio Code">Visual Studio Code</label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>
+                    <input type="checkbox" id="Sublime Text" name="favorite_ide" value="Sublime Text" required>
+                    <label for="Sublime Text">Sublime Text</label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>
+                    <input type="checkbox" id="Eclipse" name="favorite_ide" value="Eclipse" required>
+                    <label for="Eclipse">Eclipse</label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>
+                    <input type="checkbox" id="Atom" name="favorite_ide" value="Atom" required>
+                    <label for="Atom">Atom</label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>
+                    <input type="checkbox" id="Intelij Idea" name="favorite_ide" value="Intelij Idea" required>
+                    <label for="Intelij Idea">Intelij Idea</label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="toeic">TOEIC Score</label>
+                </td>
+                <td>
+                    <input type="range" id="toeic" name="toeic" min="5" max="990" step="5">
+                </td>
+            </tr>
+            <tr>
+                <td> 
+                    <label for="message">Message</label>
+                </td>
+                <td>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <input type="submit"  value="Register">
+                    <input type="reset" value="Again">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

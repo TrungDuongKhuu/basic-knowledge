@@ -1,0 +1,124 @@
+\section*{Hierarchical Clustering trong Không Gian Phi-Euclidean}
+
+Nhiệm vụ được thực hiện nhằm áp dụng kỹ thuật phân cụm phân cấp trong không gian phi-Euclidean, sử dụng khoảng cách Jaccard trên các tập dữ liệu không có cấu trúc hình học rõ ràng.
+\subsection*{A. Phương pháp}
+\addcontentsline{toc}{subsection}{A. Hierarchical Clustering trong Không Gian Phi-Euclidean}
+
+Nội dung này trình bày quy trình thực hiện bài toán phân cụm phân cấp với dữ liệu phi-Euclidean, sử dụng khoảng cách Jaccard và kỹ thuật clustroid dựa trên bài giảng.
+
+\subsubsection*{1. Sinh dữ liệu}
+
+\begin{itemize}
+    \item Tạo ngẫu nhiên khoảng 10.000 chuỗi ký tự, mỗi chuỗi có độ dài trong khoảng từ 32 đến 64 ký tự.
+    \item Các ký tự được chuyển sang chữ thường nhằm chuẩn hóa dữ liệu.
+    \item Áp dụng kỹ thuật \textbf{4-shingle} để phân tách mỗi chuỗi thành các chuỗi con có độ dài 4 ký tự liên tiếp.
+    \item Mỗi chuỗi con được lưu vào một tập hợp (set) để loại bỏ trùng lặp.
+    \item Khoảng cách giữa các chuỗi được tính theo công thức Jaccard:
+    \[
+    d_{\text{Jaccard}}(A, B) = 1 - \frac{|A \cap B|}{|A \cup B|}
+    \]
+    \item Dữ liệu sau xử lý được lưu vào file CSV gồm ba cột: \texttt{index}, \texttt{string}, \texttt{shingles}.
+\end{itemize}
+
+\subsubsection*{2. Thuật toán phân cụm phân cấp}
+
+\begin{itemize}
+    \item Sử dụng phương pháp \textbf{agglomerative clustering} theo hướng bottom-up.
+    \item Mỗi tập shingle được coi là một điểm trong không gian phi-Euclidean.
+    \item Cài đặt thuật toán dưới dạng lớp Python, hoạt động hoàn toàn trong bộ nhớ.
+\end{itemize}
+
+\paragraph{2.1 Biểu diễn cụm và tính khoảng cách (Approach 1)}
+
+\begin{itemize}
+    \item Mỗi cụm được biểu diễn bởi một \textbf{clustroid}, là điểm có tổng khoảng cách nhỏ nhất đến các điểm khác trong cụm:
+    \[
+    c = \arg\min_{x \in C} \sum_{y \in C} d(x, y)
+    \]
+    \item Khoảng cách giữa hai cụm được đo bằng khoảng cách giữa các clustroid tương ứng.
+\end{itemize}
+
+\paragraph{2.2 Điều kiện dừng}
+
+\begin{itemize}
+    \item Quá trình gộp cụm dừng lại khi:
+    \begin{itemize}
+        \item Đạt đến số cụm mong muốn.
+        \item Hoặc khi khoảng cách giữa các cụm vượt một ngưỡng.
+        \item Hoặc khi độ kết dính nội cụm suy giảm đáng kể.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{3. Thực nghiệm và đánh giá}
+
+\begin{itemize}
+    \item Thực hiện phân cụm trên tập dữ liệu đã sinh.
+    \item Với mỗi cụm, xác định clustroid.
+    \item Tính khoảng cách trung bình từ các điểm trong cụm đến clustroid:
+    \[
+    \bar{d}_{C} = \frac{1}{|C|} \sum_{x \in C} d(x, c)
+    \]
+    \item Khoảng cách này thể hiện mức độ đồng nhất của cụm.
+    \item Kết quả được minh họa bằng biểu đồ cột để so sánh giữa các cụm.
+\end{itemize}
+
+
+\subsection*{B. Thực nghiệm}
+
+\subsubsection*{1. Lớp \texttt{AgglomerativeClustering}}
+
+Để thực hiện thuật toán phân cụm phân cấp, một lớp có tên \texttt{AgglomerativeClustering} được xây dựng với các thành phần chính:
+
+\begin{itemize}
+    \item \texttt{\_\_init\_\_}: Khởi tạo với tham số đầu vào là số cụm mong muốn (\texttt{n\_clusters}) và hàm khoảng cách (\texttt{distance\_func}), ở đây là Jaccard.
+    
+    \item \texttt{fit(X)}:
+    \begin{itemize}
+        \item Mỗi phần tử ban đầu là một cụm riêng.
+        \item Lặp lại: tìm hai cụm gần nhất và gộp lại cho đến khi còn đúng \texttt{n\_clusters}.
+    \end{itemize}
+    
+    \item \texttt{\_compute\_clustroid(cluster)}: Trả về phần tử có tổng khoảng cách nhỏ nhất đến các phần tử còn lại trong cụm.
+
+    \item \texttt{\_cluster\_distance(c1, c2)}: Khoảng cách giữa hai cụm được định nghĩa là khoảng cách giữa clustroid của hai cụm đó.
+\end{itemize}
+
+\subsubsection*{2. Quá trình thực nghiệm}
+
+\begin{itemize}
+    \item Tập dữ liệu đầu vào gồm 10.000 chuỗi ký tự đã được xử lý thành các tập shingles, lưu trữ dưới dạng danh sách Python.
+    \item Áp dụng thuật toán phân cụm với số cụm mong muốn là $k = 5$.
+    \item Với mỗi cụm:
+    \begin{itemize}
+        \item Tính clustroid bằng hàm \texttt{\_compute\_clustroid}.
+        \item Tính khoảng cách trung bình từ tất cả các phần tử trong cụm đến clustroid:
+        \[
+        \bar{d}_{C} = \frac{1}{|C|} \sum_{x \in C} d(x, c)
+        \]
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{3. Biểu đồ kết quả}
+
+\begin{itemize}
+    \item Khoảng cách trung bình đến clustroid của mỗi cụm được vẽ bằng biểu đồ cột (\textit{bar chart}).
+    \item Trục hoành biểu thị chỉ số ví trí cụm $(C_1, \ldots, C_5)$, trục tung biểu thị giá trị $\bar{d}_C$.
+\end{itemize}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\columnwidth]{Content/Task01/images/task1_bar_chart}
+    \caption{Khoảng cách trung bình đến clustroid của các cụm}
+    \label{fig:task1}
+\end{figure}
+
+\subsubsection*{4. Nhận xét kết quả}
+
+\begin{itemize}
+    \item \textbf{Cụm chặt chẽ:} Một số cụm có khoảng cách trung bình nhỏ (dưới 0.2), thể hiện độ đồng nhất nội cụm cao.
+    \item \textbf{Cụm lỏng lẻo:} Có cụm có khoảng cách trung bình gần 0.4–0.5, cho thấy các phần tử trong cụm có độ không đồng nhất cao hơn – có thể là tập hợp của các mẫu khó phân loại hoặc gần biên cụm.
+    \item \textbf{Phù hợp bài toán phi-Euclidean:} Dù không gian dữ liệu không có tọa độ rõ ràng, cách tiếp cận sử dụng clustroid và khoảng cách Jaccard vẫn cho kết quả hợp lý.
+\end{itemize}
+
+
+

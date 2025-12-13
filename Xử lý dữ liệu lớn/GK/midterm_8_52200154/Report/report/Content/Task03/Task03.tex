@@ -1,0 +1,58 @@
+\section{Áp dụng để tìm kiếm các ngày có giao dịch tương đồng với nhau bằng độ đo Jaccard}
+
+Trong phần này, chúng em tiến hành tìm kiếm các cặp ngày tương đồng với nhau. Hai cặp ngày được gọi là tương đồng nếu độ tương đồng Jaccard của chúng từ 50\% trở lên, với các mặt hàng phân biệt được mua bởi khách hàng. Chúng em tiếp cận bài toán này theo hai hướng: sử dụng lớp MinHashLSH của PySpark và duyệt so sánh từng cặp ngày trong tập dữ liệu.
+
+\subsection{Sử dụng MinHashLSH}
+Thuật toán MinHash LSH (Locality Sensitive Hashing) được sử dụng để tìm các cặp tập hợp có độ tương đồng Jaccard cao một cách hiệu quả mà không cần kiểm tra tất cả các cặp. 
+
+Lớp \texttt{MinHashSimilarityFinder} được định nghĩa để hiện thực thuật toán, sử dụng thuật toán MinHash Locality Sensitive Hashing (MinHashLSH) từ thư viện PySpark. Chức năng chính của lớp này bao gồm:
+\begin{itemize}
+    \item \textbf{Vector hóa dữ liệu}: Chuyển đổi danh sách mặt hàng (Items) mỗi ngày thành các vector nhị phân bằng \texttt{CountVectorizer}, giúp mô hình xử lý được.
+    \item \textbf{Huấn luyện mô hình LSH}: Dùng \texttt{MinHashLSH} để ánh xạ các vector vào không gian hash nhằm tìm kiếm gần đúng.
+    \item \textbf{Tìm cặp ngày tương đồng}: Tính toán và lọc ra các cặp ngày có độ tương đồng Jaccard lớn hơn hoặc bằng threshold.
+\end{itemize}
+
+Lưu ý khi sử dụng lớp \texttt{MinHashLSH} của PySpark là số lượng bảng băm ảnh hưởng đến kết quả của thuật toán. Nếu số lượng bảng băm cao, kết quả sẽ chính xác hơn, nhưng sẽ tốn nhiều thời gian và bộ nhớ. Ngược lại, số lượng bảng băm thấp sẽ nhanh hơn nhưng dễ bỏ sót các cặp tương đồng.
+
+Kết quả khi chạy với ngưỡng threshold là 0.5 cho thấy MinHashLSH tìm được một số cặp ngày tương đồng nhất định (134 cặp ngày).
+
+\subsection{So sánh từng cặp ngày có thể có}
+Ở hướng tiếp cận này, chúng em sử dụng RDD (Resilient Distributed Dataset) để duyệt tất cả các cặp ngày có thể có (phương pháp Brute Force). Lớp \texttt{BruteForceSimilarityFinderRDD} được định nghĩa để xử lý, trong đó chương trình sẽ duyệt tất cả các cặp ngày có thể có bằng phương thức \texttt{cartesian} của RDD, và lọc các cặp ngày có độ tương đồng lớn hơn hoặc bằng ngưỡng được truyền vào trong lúc khởi tạo.
+
+Ưu điểm của hướng tiếp cận này là tìm các cặp ngày chính xác tuyệt đối vì duyệt qua từng cặp ngày, không cần bước shingling như hướng tiếp cận trên. Nhược điểm là thời gian chạy sẽ lâu, với tập dữ liệu lớn, việc duyệt mọi cặp có độ phức tạp \(O(n^2)\).
+
+Kết quả khi chạy với ngưỡng threshold là 0.5 cho thấy số lượng cặp ngày tìm được bằng phương pháp Brute Force (223 cặp ngày) nhiều hơn so với MinHashLSH.
+
+\subsection{So sánh 2 hướng tiếp cận}
+Hai hướng tiếp cập sẽ được so sánh bằng cách sử dụng MinHashLSH và Brute Force để tìm các cặp ngày từ các ngưỡng trong khoảng từ 0 đến 1, bước nhảy là 0.1. Các hướng tiếp cận sẽ được so sánh thông qua thời gian chạy: brute force với RDD, MinHashLSH với số lượng bảng băm lần lượt là 5, 10 và 20.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Content/Task03/images/pic03.png}
+    \caption{Kết quả so sánh thời gian chạy của các hướng tiếp cận}
+    \label{fig:enter-label}
+\end{figure}
+
+Kết quả cho thấy với tập dữ liệu nhỏ, phương pháp Brute Force chạy khá nhanh so với MinHashLSH, vì RDD không cần phải hash dữ liệu và xây dựng cấu trúc LSH index. Tuy nhiên, khi khởi tạo MinHashSimilarityFinder trước và chỉ lọc các giá trị theo ngưỡng, MinHashLSH chạy nhanh hơn Brute Force. Số lượng bảng băm cũng ảnh hưởng đến thời gian chạy.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Content/Task03/images/pic04.png}
+    \caption{Thời gian chạy khi khởi tạo trước các đối tượng MinHashSimilarityFinder}
+    \label{fig:enter-label}
+\end{figure}
+
+Biểu đồ trên là thời gian chạy khi khởi tạo trước các đối tượng MinHashSimilarityFinder, tức chỉ shingling 1 lần duy nhất và với mỗi ngưỡng, chỉ lọc các giá trị theo ngưỡng. Với cách này, MinHashLSH chạy nhanh hơn Brute force. Số lượng bảng băm cũng ảnh hưởng đến thời gian chạy.
+
+\subsection{Sự khác biệt về số lượng cặp ngày tìm được}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Content/Task03/images/pic05.png}
+    \caption{Số lượng các cặp ngày được tìm thấy theo từng phương pháp}
+    \label{fig:enter-label}
+\end{figure}
+
+Biểu đồ thể hiện số lượng các cặp ngày được tìm thấy theo từng phương pháp. Khi tăng số lượng bảng băm, thuật toán MinHashLSH tìm được nhiều cặp ngày hơn, ngược lại khi số lượng bảng băm càng nhỏ thì khả năng bỏ sót các cặp tương đồng cao càng lớn, do bản chất xấp xỉ của phương pháp.
+
+

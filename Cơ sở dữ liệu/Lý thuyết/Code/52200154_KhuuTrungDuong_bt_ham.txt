@@ -1,0 +1,64 @@
+1) Hiển thị họ tên, ngày sinh, thứ (trong tuần, tiếng Việt) mà sinh viên được
+sinh ra
+CREATE FUNCTION fcaua()
+RETURNS TABLE
+AS
+RETURN (
+    SELECT
+        hoSV + ' ' + tenSV AS HoTen, ngaySinh AS NgaySinh,
+        CASE DATEPART(WEEKDAY, ngaySinh)
+            WHEN 1 THEN N'Chủ nhật'
+            WHEN 2 THEN N'Thứ hai'
+            WHEN 3 THEN N'Thứ ba'
+            WHEN 4 THEN N'Thứ tư'
+            WHEN 5 THEN N'Thứ năm'
+            WHEN 6 THEN N'Thứ sáu'
+            WHEN 7 THEN N'Thứ bảy'
+        END AS ThuSinh
+    FROM SINHVIEN
+)
+
+2) Tạo bảng dữ liệu chứa các sinh viên có điểm trung bình < 5\. Thông tin gồm:
+mã sv, họ tên, năm sinh, điểm trung bình (1 số thập phân)
+
+CREATE FUNCTION fcaub()
+RETURNS TABLE
+AS
+RETURN (
+    SELECT SINHVIEN.maSV, hoSV+' '+tenSV AS HoTenSV, YEAR(ngaysinh) AS NamSinh, STR(AVG(diem), 4, 1) AS DiemTrungBinh
+    FROM SINHVIEN, KETQUA
+    WHERE SINHVIEN.maSV = KETQUA.maSV
+    GROUP BY SINHVIEN.maSV, hoSV+' '+tenSV, YEAR(ngaysinh)
+    HAVING AVG(diem) < 5.0
+)
+
+
+3) Hiện thị mã lớp, tên lớp từ mã sinh viên.
+CREATE FUNCTION fcauc (@maSV varchar(10))
+RETURNS TABLE
+AS
+RETURN
+(
+    SELECT maLop, tenLop
+    FROM LOP
+    WHERE maLop IN (
+        SELECT maLop
+        FROM SINHVIEN
+        WHERE maSV = @maSV
+    )
+)
+
+4) Hiển thị điểm trung bình của một môn học
+CREATE FUNCTION fcaud (@maMonHoc varchar(10))
+RETURNS FLOAT
+AS
+BEGIN
+    DECLARE @diemTrungBinh FLOAT;
+    
+    SELECT @diemTrungBinh = AVG(diem)
+    FROM KETQUA,MONHOC
+    WHERE MONHOC.maMH =KETQUA.maMH AND MONHOC.maMH = @maMonHoc;
+    
+    RETURN @diemTrungBinh
+END
+

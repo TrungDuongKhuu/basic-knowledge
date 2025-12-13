@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplication Table</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+    table {
+        width: auto; 
+        margin: 20px auto;
+
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: center;
+        white-space: nowrap; 
+    }
+    .unchangeable {
+        width: 100px; 
+        background-color: grey;
+    }
+</style>
+</head>
+<body>
+    <h2>Multiplication Table</h2>
+    <table>
+        <tr>
+            <th colspan="10" class="unchangeable">BẢNG CỬU CHƯƠNG</th>
+        </tr>
+        <?php
+        for ($y = 1; $y <= 10; $y++) {
+        ?>
+        <tr>
+            <?php
+            for ($x = 1; $x <= 10; $x++) {
+                $r = $y * $x;
+            ?>
+            <td> <?php echo $x; ?> x <?php echo $y; ?> = <?php echo $r; ?></td>
+            <?php
+            }
+            ?>
+        </tr>
+        <?php
+        }
+        ?>
+    </table>
+</body>
+</html>

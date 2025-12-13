@@ -1,0 +1,14 @@
+TOPIC 8. Lập trình đa luồng
+
+Operating System Concepts 10th Edition
+Chương 4 Threads
+Khái niệm về đa luồng, mô hình đa luồng và lợi ích của việc sử dụng đa luồng.
+Modern Operating Systems Fourth Edition
+Chương 2 Processes and Threads (Section 2.3)
+Lập trình đa luồng và các vấn đề liên quan như đồng bộ hóa và quản lý tài nguyên.
+
+Sách [1] Operating System Concepts 10th:
+http://idiscovery.tdtu.edu.vn/primo-explore/fulldisplay?docid=TDT01000089776&vid=tdtu
+
+Sách [2] Modern Operating Systems 4th Edition
+https://elearning.tdtu.edu.vn/pluginfile.php/1341422/mod_resource/content/2/Andrew%20S.%20Tanenbaum%20-%20Modern%20Operating%20Systems.pdf
